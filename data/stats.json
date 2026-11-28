@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-28T09:48:32.194087-07:00",
+ "generatedAt": "2026-11-28T10:06:53.386879-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-11-28T09:48:32.194087-07:00",
+ "salesGeneratedAt": "2026-11-28T10:06:53.386879-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 186966,
-   "arrivedToDate": 185936,
-   "futureArrivals": 1030,
-   "checkedIn": 155908,
-   "checkedInToDate": 155906
+   "sold": 186978,
+   "arrivedToDate": 185943,
+   "futureArrivals": 1035,
+   "checkedIn": 155955,
+   "checkedInToDate": 155953
   },
   "today": {
-   "sold": 368,
-   "checkedIn": 73
+   "sold": 375,
+   "checkedIn": 120
   },
   "byEventName": {
    "General Admission": {
-    "sold": 179540,
-    "arrivedToDate": 178592,
-    "futureArrivals": 948,
-    "checkedIn": 151942,
-    "checkedInToDate": 151942
+    "sold": 179552,
+    "arrivedToDate": 178599,
+    "futureArrivals": 953,
+    "checkedIn": 151989,
+    "checkedInToDate": 151989
    },
    "Walk-Up": {
     "sold": 4296,
@@ -590,11 +590,11 @@
     "checkedIn": 807
    },
    "2026-11-28": {
-    "sold": 368,
-    "checkedIn": 73
+    "sold": 375,
+    "checkedIn": 120
    },
    "2026-11-29": {
-    "sold": 64,
+    "sold": 66,
     "checkedIn": 0
    },
    "2026-12-02": {
@@ -614,7 +614,7 @@
     "checkedIn": 0
    },
    "2026-12-06": {
-    "sold": 25,
+    "sold": 28,
     "checkedIn": 0
    },
    "2026-12-09": {
@@ -693,10 +693,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 164785,
-  "todaySold": 326,
-  "ytdSoldIncludingToday": 165111,
-  "outstandingFutureSold": 3777,
-  "todayFutureSlotsSold": 326,
+  "todaySold": 330,
+  "ytdSoldIncludingToday": 165115,
+  "outstandingFutureSold": 3738,
+  "todayFutureSlotsSold": 282,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
