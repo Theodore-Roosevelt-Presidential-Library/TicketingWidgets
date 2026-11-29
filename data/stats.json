@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T14:18:40.234970-07:00",
+ "generatedAt": "2026-11-29T14:48:28.942805-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -8,7 +8,7 @@
   "Walk-Up"
  ],
  "salesGeneratedAt": "2026-11-29T14:18:40.234970-07:00",
- "salesStale": false,
+ "salesStale": true,
  "sales": {
   "total": {
    "sold": 187340,
@@ -693,10 +693,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 165313,
-  "todaySold": 162,
-  "ytdSoldIncludingToday": 165475,
-  "outstandingFutureSold": 3615,
-  "todayFutureSlotsSold": 25,
+  "todaySold": 171,
+  "ytdSoldIncludingToday": 165484,
+  "outstandingFutureSold": 3616,
+  "todayFutureSlotsSold": 26,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
