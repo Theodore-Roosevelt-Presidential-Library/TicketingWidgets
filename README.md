@@ -94,12 +94,12 @@ Tune thresholds in `day_risk()` in `scripts/fetch_availability.py`.
 
 ## Internal monitoring
 
-`monitor.html` (noindex, staff-facing — same Pages site) shows the next 8 days with risk and notes, per-day-of-week behavior cards (median sell-through, sellout counts, per-slot sell-out heat strip, same-day demand), and the last 15 days of outcomes.
+`monitor.html` (noindex, staff-facing — same Pages site) shows the next 8 days with risk and notes, visitor origin by week and month (each with a sell-through column computed from `data/archive/`), per-day-of-week behavior cards (median sell-through, sellout counts, per-slot sell-out heat strip, same-day demand), and the last 15 days of outcomes.
 
-**Hourly attendance by day of week** (on the monitor) is a heatmap of average tickets or check-ins per operating day by hour, Monday–Sunday. It's meant for choosing program time windows. It reads `data/hourly.json`, which the pipeline writes from a third TicketAnalytics query: the same filter as the sales report, grouped by `EventStartTime` with no group function so each entry slot keeps its clock time. The query runs every `hourlyRefreshHours` (6), and `ACME_FORCE_HOURLY=1` forces a refresh. Notes:
+**Hourly attendance by day of week** (on the monitor) is a heatmap of average tickets per operating day by hour, Monday–Sunday. It's meant for choosing program time windows. It reads `data/hourly.json`, which the pipeline writes from a third TicketAnalytics query: the same filter as the sales report, grouped by `EventStartTime` with no group function so each entry slot keeps its clock time. The query runs every `hourlyRefreshHours` (6), and `ACME_FORCE_HOURLY=1` forces a refresh. Notes:
 
 - Hours are Mountain Time, and every slot counts toward the hour it starts in. Only completed days are included, and closed dates are skipped.
-- `CheckedInCount` is filed under the ticket's entry slot, not the scan clock time. So this view shows arrivals by entry time.
+- The heatmap shows tickets sold by entry time. `hourly.json` also carries `CheckedInCount`, but the monitor deliberately doesn't show scan data (see the comment in `monitor.html`).
 - "Est. on site" carries each arrival forward 1–3 hours. It's an assumption for planning, not a measurement.
 - An event type that only ever has one start time per date (for example, an all-day Flex instance) is treated as untimed. It's left out of the cells and listed in the note below the table, so it can't create a fake opening-hour spike.
 - If the query fails, the previous file stays in place and the rest of the pipeline publishes as normal.

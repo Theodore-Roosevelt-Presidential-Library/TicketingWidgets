@@ -63,6 +63,8 @@
                       border-bottom:1px solid var(--line); margin-bottom:.35em; }
       .tablewrap td[data-l="Day"]::before, .tablewrap td[data-l="Date"]::before { content:none; }
       .tablewrap td:has(.bar) { display:block; padding:.3em 0; }
+      .tablewrap td.stc { display:flex; padding:.16em 0; }
+      .tablewrap td.stc > div { flex:0 0 auto; }
       .tablewrap .bar { min-width:0; width:100%; }
       .tablewrap td[data-l="Note"] { display:block; text-align:left; font-size:.8rem;
                       color:#555; padding-top:.35em; }
@@ -130,6 +132,32 @@
     fetch("data/stats.json" + bust).then(r => r.json()).catch(() => null),
     fetch("data/origin.json" + bust).then(r => r.json()).catch(() => null),
   ]);
+
+  /* Sell-through by week and month, from the permanent archive (Events report:
+     admissions sold / admissions offered on completed days). Same definition
+     as the season sell-through card, so it cannot exceed 100% and is NOT the
+     ticket count beside it in the origin tables. */
+  const stWeek = {}, stMonth = {};
+  try {
+    const idx = await fetch("data/archive/index.json" + bust).then(r => r.json());
+    const files = await Promise.all((idx.months || []).map(m =>
+      fetch(`data/archive/${m}.json` + bust).then(r => r.json()).catch(() => ({}))));
+    const mondayOf = (iso) => { const d = new Date(iso + "T00:00:00Z");
+      d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };
+    const add = (o, k, r) => { const x = o[k] = o[k] || { cap: 0, sold: 0, days: 0 };
+      x.cap += r.capacity || 0; x.sold += r.sold || 0; x.days += 1; };
+    for (const f of files) for (const r of Object.values(f)) {
+      if (!r || !r.date || !r.capacity) continue;
+      add(stWeek, mondayOf(r.date), r); add(stMonth, r.date.slice(0, 7), r);
+    }
+  } catch (e) { /* archive unavailable: the column just shows dashes */ }
+  function stCell(x) {
+    if (!x || !x.cap) return '<td class="num" data-l="Sell-through">—</td>';
+    const pct = Math.round(100 * x.sold / x.cap);
+    return `<td class="num stc" data-l="Sell-through" title="${n(x.sold)} sold of ${n(x.cap)} offered, ${x.days} open day${x.days === 1 ? "" : "s"}">` +
+      `<div style="display:flex;align-items:center;gap:.5em;justify-content:flex-end">${pct}%` +
+      `<div class="bar${pct >= 85 ? " hot" : ""}" style="min-width:3.5em;width:3.5em"><i style="width:${Math.min(100, pct)}%"></i></div></div></td>`;
+  }
 
   const n = (x) => (x ?? 0).toLocaleString("en-US");
   const md = (iso) => iso
@@ -272,12 +300,13 @@
       `<i class="${cls}" style="flex:0 0 ${b[k].pct}%" title="${label}: ${b[k].pct}% (${n(b[k].tickets)})"></i>`).join("");
 
     /* Months and years share the weekly shape, minus the per-week noise. */
-    function periodTable(title, rows, colLabel) {
+    function periodTable(title, rows, colLabel, withST) {
       const body = rows.map(r => {
         const b = r.buckets;
         return `<tr><td data-l="${colLabel}">${r.label}` +
           (r.partial ? ' <span class="meta">in progress</span>' : "") + "</td>" +
           `<td class="num" data-l="Tickets">${n(r.tickets)}${r.partial ? "*" : ""}</td>` +
+          (withST ? stCell(stMonth[r.period]) : "") +
           `<td><div class="stack">${stackOf(b)}</div></td>` +
           `<td class="num" data-l="ND">${b.nd.pct}%</td>` +
           `<td class="num" data-l="Region">${b.region.pct}%</td>` +
@@ -286,7 +315,7 @@
           `<td data-l="Top states" class="statelist">${r.topStates.slice(0, 5).map(s => s[0]).join(", ")}</td></tr>`;
       }).join("");
       return `<h2 style="font-size:.95rem;margin-top:1.8rem">${title}</h2>` +
-        `<div class="tablewrap"><table><tr><th>${colLabel}</th><th>Tickets</th><th></th>` +
+        `<div class="tablewrap"><table><tr><th>${colLabel}</th><th>Tickets</th>${withST ? "<th>Sell-through</th>" : ""}<th></th>` +
         "<th>ND</th><th>Region</th><th>Rest of US</th><th>Intl</th><th>Top states</th></tr>" +
         body + "</table></div>";
     }
@@ -305,6 +334,7 @@
         `<td data-l="Week">Week of ${w.label}` +
         (w.partial ? ' <span class="meta">in progress</span>' : "") + "</td>" +
         `<td class="num" data-l="Tickets">${n(w.tickets)}${w.partial ? "*" : ""}</td>` +
+        stCell(stWeek[w.week]) +
         `<td><div class="stack">${seg}</div></td>` +
         `<td class="num" data-l="ND">${b.nd.pct}%</td>` +
         `<td class="num" data-l="Region">${b.region.pct}%</td>` +
@@ -330,9 +360,12 @@
       `<h2 style="font-size:.95rem;margin-top:1.8rem">Week by week</h2>` +
       '<div class="legend">' + B.map(([k, cls, label]) =>
         `<span><b class="${cls}"></b>${label}</span>`).join("") + "</div>" +
-      '<div class="tablewrap"><table><tr><th>Week</th><th>Tickets</th><th></th><th>ND</th>' +
+      '<div class="tablewrap"><table><tr><th>Week</th><th>Tickets</th><th>Sell-through</th><th></th><th>ND</th>' +
       "<th>Region</th><th>Rest of US</th><th>Intl</th><th>Leading states</th></tr>" +
       wkRows.join("") + "</table></div>" +
+      `<p class="note">Sell-through = General Admission sold ÷ admissions offered on completed open days ` +
+      `(the same measure as the season card). Tickets counts every ticket type and the door, so the two ` +
+      `columns aren't meant to reconcile. Hover a percentage for the underlying numbers.</p>` +
       (origin.weeks.length > WEEKS_SHOWN
         ? `<p><button type="button" id="wkmore" class="morebtn">Show all ` +
           `${origin.weeks.length} weeks</button></p>` : "") +
@@ -340,7 +373,7 @@
       /* Months, then years. These are the views that survive a multi-season
          history; the year table only earns its place once there are two. */
       (origin.months && origin.months.length > 1 ? periodTable(
-        "By month", origin.months.slice().reverse(), "Month") : "") +
+        "By month", origin.months.slice().reverse(), "Month", true) : "") +
       (origin.years && origin.years.length > 1 ? periodTable(
         "By year", origin.years.slice().reverse(), "Year") +
         `<p class="note">Year-over-year is the comparison worth watching: whether ` +
@@ -479,7 +512,6 @@
     opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join("") + "</select></label>";
   document.getElementById("hmctl").innerHTML =
     sel("hmRange", "Range", ranges.map(r => [r.id, r.label])) +
-    sel("hmMetric", "Count", [["1", "Checked in"], ["0", "Tickets sold"]]) +
     sel("hmView", "Show", [["0", "Arrivals by entry time"], ["2", "Est. on site (2-hr visit)"],
                            ["1", "Est. on site (1-hr visit)"], ["3", "Est. on site (3-hr visit)"]]);
 
@@ -492,7 +524,7 @@
 
   function render() {
     const r = ranges.find(x => x.id === document.getElementById("hmRange").value);
-    const metric = +document.getElementById("hmMetric").value;
+    const metric = 0;  // tickets sold. Check-ins deliberately not shown — see the note at the top of the main script.
     const dwell = +document.getElementById("hmView").value;
     const inRange = dates.filter(d => d >= r.from && d <= r.to);
 
@@ -523,7 +555,7 @@
     const totalDays = rows.reduce((a, w) => a + nDays[w], 0);
     const allAvg = (h) => rows.reduce((a, w) => a + (sum[w][h] || 0), 0) / (totalDays || 1);
 
-    const unit = metric ? "checked in" : "tickets";
+    const unit = "tickets";
     const what = dwell ? `est. on site, ${dwell}-hr visit` : "arriving";
     function bestWindow(fn) {    // best 2 consecutive hours by the current measure
       let best = null;
@@ -553,7 +585,7 @@
     document.getElementById("hmnote").innerHTML =
       `Average ${unit} per operating day, by hour (Mountain Time), from ACME. n = number of that weekday in the range. ` +
       `Every entry slot counts toward the hour it starts in (1:15 and 1:45 both count as 1 PM). ` +
-      `Check-ins are filed under the ticket's entry time, not the moment it was scanned. ` +
+      `Tickets are counted by the visit's entry time, not when they were bought. ` +
       `"Est. on site" carries each arrival forward for the chosen visit length. It's a planning estimate: ` +
       `no one has measured how long visits actually last. ` +
       (untimed.length ? `Not shown: ${untimed.map(([n, v]) => `${n} (${v.tickets.toLocaleString("en-US")} tickets)`).join(", ")} ` +
@@ -561,7 +593,7 @@
       (H.mock ? "<strong>Sample data — not live.</strong> " : "") +
       `Refreshed ${new Date(H.generatedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}.`;
   }
-  ["hmRange", "hmMetric", "hmView"].forEach(id => document.getElementById(id).addEventListener("change", render));
+  ["hmRange", "hmView"].forEach(id => document.getElementById(id).addEventListener("change", render));
   render();
 })();
 </script>
