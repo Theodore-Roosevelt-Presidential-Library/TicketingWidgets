@@ -9,6 +9,7 @@ compute sold-out status and sell-out risk, and publish:
   data/archive/YYYY-MM.json permanent per-day outcomes (grows forever -> YoY)
   data/analytics.json      day-of-week sell-out behavior over the lookback window
   data/stats.json          year-to-date sold + checked-in counts for the monitor
+  data/hourly.json         tickets + check-ins by entry hour, per day (monitor heatmap)
 
 The availability report ("TRPL: 2026 Availability", definition
 69c18975669b758620b4c586) is used only as an async-job handle: we send our own
@@ -73,6 +74,7 @@ Environment variables (a gitignored .env at the repo root is loaded first):
   ACME_AVAILABILITY_EVENT_NAMES default "General Admission" (online-sellable only)
   ACME_ORIGIN_REPORT_ID  Transactions report handle for visitor origin
   ACME_FORCE_ORIGIN      set to "1" to refresh origin.json regardless of its age
+  ACME_FORCE_HOURLY      set to "1" to refresh hourly.json regardless of its age
   MOCK                   set to "1" to force sample data (no API call)
 
 Runs on Python 3.9+ stdlib only.
@@ -384,6 +386,169 @@ def parse_sales(raw, today_iso):
         "byDate": dict(sorted(by_date.items())),
     }
 
+
+
+# ------------------------------------------------------- hourly attendance
+
+HOURLY_PATH = DATA_DIR / "hourly.json"
+# Bump when the shape of hourly.json changes so the age gate refreshes at once.
+HOURLY_SCHEMA = 1
+
+
+def hourly_query_expression():
+    """TicketAnalytics by entry time: tickets and scans per event instance.
+
+    Same collection, filter and measures as sales_query_expression, but
+    EventStartTime is grouped with no function so each timed-entry slot keeps
+    its own clock time instead of collapsing to a date. That is the dimension
+    the monitor's hour-by-weekday heatmap needs. CheckedInCount is attributed
+    to the ticket's entry slot (ACME does not expose the scan clock time
+    here), so this measures arrivals by entry time, not door-scan time.
+    """
+    q = sales_query_expression()
+    q["groupFields"] = [
+        {"fieldName": "EventStartTime", "groupFunction": None},
+        {"fieldName": "EventName", "groupFunction": None},
+    ]
+    return q
+
+
+def hourly_due(tz, refresh_hours):
+    """Same age gate as origin: patterns move by the week, not the minute."""
+    if os.environ.get("ACME_FORCE_HOURLY") == "1":
+        return True, "forced by ACME_FORCE_HOURLY"
+    prev = load_json(HOURLY_PATH, None)
+    if not prev:
+        return True, "no hourly.json yet"
+    if prev.get("schema") != HOURLY_SCHEMA:
+        return True, f"schema {prev.get('schema')} -> {HOURLY_SCHEMA}"
+    try:
+        age = (datetime.now(tz) - datetime.fromisoformat(prev["generatedAt"])).total_seconds() / 3600
+    except (KeyError, TypeError, ValueError):
+        return True, "hourly.json unreadable"
+    if age >= max(0.0, refresh_hours - 0.25):
+        return True, f"last refreshed {age:.1f}h ago"
+    return False, f"last refreshed {age:.1f}h ago"
+
+
+def compute_hourly(raw, tz, season_start, today_iso, closed_dates=None):
+    """Fold the per-instance result into {date: {hour: [sold, checkedIn]}}.
+
+    Completed days only (today is still filling in). Hours are Mountain Time
+    and bucket every slot by its starting hour, so 1:00/1:15/1:30/1:45 all
+    land in 1 PM.
+
+    Some event types may not be timed at all -- e.g. a Flex ticket built as one
+    all-day instance per date. Piling those onto the opening hour would invent
+    a morning rush, so any event name that only ever has a single start time
+    per date (across a meaningful number of dates) is reported separately as
+    untimed and left out of the hourly cells.
+    """
+    closed_dates = closed_dates or {}
+    field_list = raw.get("resultFieldList") if isinstance(raw, dict) else None
+    if not field_list:
+        raise RuntimeError(f"Unexpected hourly result shape: {type(raw)}")
+    cols = {str(f.get("fieldName", "")): (f.get("values") or []) for f in field_list}
+    times = cols.get("EventStartTime")
+    names = cols.get("EventName") or []
+    qty = cols.get("TicketQuantity") or []
+    checked = cols.get("CheckedInCount") or []
+    if not times:
+        raise RuntimeError(f"Hourly report missing EventStartTime. Found: {list(cols)}")
+
+    def num(seq, i):
+        try:
+            return int(float(seq[i]))
+        except (IndexError, TypeError, ValueError):
+            return 0
+
+    rows = []
+    unparsed = 0
+    for i, t in enumerate(times):
+        ts = str(t)
+        if len(ts) <= 10:  # date only: the group function did not keep the time
+            unparsed += 1
+            continue
+        try:
+            dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        except ValueError:
+            unparsed += 1
+            continue
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=ZoneInfo("UTC"))
+        dt = dt.astimezone(tz)
+        d = dt.date().isoformat()
+        if d < season_start or d >= today_iso or d in closed_dates:
+            continue
+        name = str(names[i]) if i < len(names) else "Unknown"
+        rows.append((d, dt.hour, dt.strftime("%H:%M"), name, num(qty, i), num(checked, i)))
+    if not rows and unparsed:
+        raise RuntimeError(
+            f"Hourly report returned {unparsed} rows with no clock time; ACME may have "
+            "applied a date group function. Not publishing hourly.json.")
+
+    # Which event names are timed? Distinct start times per date, per name.
+    per_name = collections.defaultdict(lambda: collections.defaultdict(set))
+    for d, _h, hm, name, q, _c in rows:
+        if q:
+            per_name[name][d].add(hm)
+    untimed = {}
+    for name, by_date in per_name.items():
+        counts = [len(v) for v in by_date.values()]
+        if len(counts) >= 5 and statistics.median(counts) <= 1:
+            untimed[name] = {"tickets": 0, "checkedIn": 0, "dates": len(counts),
+                             "startTimes": sorted({hm for v in by_date.values() for hm in v})[:5]}
+
+    days = {}
+    by_name = collections.defaultdict(lambda: {"tickets": 0, "checkedIn": 0})
+    for d, h, _hm, name, q, c in rows:
+        if name in untimed:
+            untimed[name]["tickets"] += q
+            untimed[name]["checkedIn"] += c
+            continue
+        by_name[name]["tickets"] += q
+        by_name[name]["checkedIn"] += c
+        cell = days.setdefault(d, {}).setdefault(str(h), [0, 0])
+        cell[0] += q
+        cell[1] += c
+    # Drop dates with nothing timed on them (no-sale days would read as zeros).
+    days = {d: v for d, v in sorted(days.items()) if sum(x[0] for x in v.values()) > 0}
+
+    return {
+        "schema": HOURLY_SCHEMA,
+        "generatedAt": datetime.now(tz).isoformat(),
+        "timezone": str(tz),
+        "source": "ACME TicketAnalytics grouped by EventStartTime (entry slot) and EventName. "
+                  "Cells are [ticketsSold, checkedIn] per Mountain-Time hour; checked-in is "
+                  "attributed to the ticket's entry slot, not the scan clock time.",
+        "eventNames": SALES_EVENT_NAMES.split(","),
+        "timedEvents": dict(sorted(by_name.items(), key=lambda kv: -kv[1]["tickets"])),
+        "untimedEvents": untimed,
+        "firstDay": next(iter(days), None),
+        "lastDay": next(reversed(days), None) if days else None,
+        "days": days,
+    }
+
+
+def mock_hourly(tz, season_start, today_iso):
+    random.seed(4242)
+    days = {}
+    d = date.fromisoformat(season_start)
+    end = date.fromisoformat(today_iso)
+    shape = {9: .7, 10: 1.0, 11: 1.1, 12: .9, 13: .95, 14: .8, 15: .6, 16: .35, 17: .15}
+    while d < end:
+        if d.weekday() != 0 or d.month in (7, 8):
+            base = 120 if d.month in (7, 8) else 45
+            base *= 1.4 if d.weekday() >= 5 else 1.0
+            days[d.isoformat()] = {str(h): [int(base * f * random.uniform(.8, 1.2)),
+                                            int(base * f * random.uniform(.6, .9))]
+                                   for h, f in shape.items()}
+        d += timedelta(days=1)
+    return {"schema": HOURLY_SCHEMA, "generatedAt": datetime.now(tz).isoformat(),
+            "timezone": str(tz), "mock": True, "source": "MOCK sample data",
+            "eventNames": SALES_EVENT_NAMES.split(","), "timedEvents": {},
+            "untimedEvents": {}, "firstDay": next(iter(days), None),
+            "lastDay": next(reversed(days), None), "days": days}
 
 # ------------------------------------------------------------- result parsing
 
@@ -1620,6 +1785,33 @@ def main():
                   + (f"; last 7 days led by {lead['name']} at {lead['pct']}%" if lead else ""))
         except Exception as exc:  # noqa: BLE001 — best-effort, never fatal
             print(f"WARNING: origin report failed ({exc}); keeping previous origin.json",
+                  file=sys.stderr)
+
+    # Hourly attendance by entry time (monitor heatmap). Best-effort: keep the
+    # last good file on any failure.
+    due, why = hourly_due(tz, config.get("hourlyRefreshHours", 6))
+    if MOCK:
+        if not HOURLY_PATH.exists() or load_json(HOURLY_PATH, {}).get("mock"):
+            HOURLY_PATH.write_text(json.dumps(mock_hourly(
+                tz, config.get("seasonStart", "2026-07-04"), today_iso)))
+            print("MOCK mode — wrote sample hourly.json.")
+    elif not due:
+        print(f"Hourly: skipped ({why}); refreshes every "
+              f"{config.get('hourlyRefreshHours', 6)}h.")
+    else:
+        try:
+            print(f"Hourly: refreshing ({why}).")
+            season_start = config.get("seasonStart", "2026-07-04")
+            h_start = datetime.fromisoformat(season_start).replace(tzinfo=tz)
+            h_end = (now - timedelta(days=1)).replace(hour=23, minute=59, second=59, microsecond=0)
+            h_raw = execute_report(SALES_REPORT_ID, hourly_query_expression(),
+                                   "EventStartTime", h_start, h_end)
+            hourly = compute_hourly(h_raw, tz, season_start, today_iso, closed_dates)
+            HOURLY_PATH.write_text(json.dumps(hourly, separators=(",", ":")))
+            print(f"Hourly: {len(hourly['days'])} days, timed events "
+                  f"{list(hourly['timedEvents'])}, untimed {list(hourly['untimedEvents'])}.")
+        except Exception as exc:  # noqa: BLE001 — best-effort, never fatal
+            print(f"WARNING: hourly report failed ({exc}); keeping previous hourly.json",
                   file=sys.stderr)
 
     OUTPUT_PATH.write_text(json.dumps(availability, indent=2))

@@ -69,6 +69,23 @@
       .tablewrap td[data-l="Note"]::before { content:none; }
       .tablewrap td:empty, .tablewrap td.mobilehide { display:none; }
     }
+    .hmctl { display:flex; flex-wrap:wrap; gap:.6em 1.2em; align-items:center; margin:.8em 0 .2em; font-size:.82rem; }
+    .hmctl label { display:flex; align-items:center; gap:.4em; color:#555; }
+    .hmctl select { font:inherit; font-size:.82rem; padding:.25em .4em; border:1px solid var(--line); border-radius:6px; background:#fff; color:#25282A; }
+    .hmwrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    table.hm { width:auto; min-width:100%; table-layout:fixed; }
+    table.hm th, table.hm td { text-align:center; padding:.45em .3em; font-variant-numeric:tabular-nums; }
+    table.hm th:first-child, table.hm td:first-child { text-align:left; white-space:nowrap; padding-left:.6em; width:7.5em; }
+    table.hm td.c { border:2px solid #fff; font-size:.8rem; cursor:default; min-width:2.8em; }
+    table.hm td.c.pk { outline:2px solid var(--accent); outline-offset:-3px; }
+    table.hm td.win { text-align:left; white-space:nowrap; font-size:.78rem; width:9em; }
+    table.hm tr.all td { border-top:2px solid var(--night); font-weight:700; }
+    .hmscale { display:flex; align-items:center; gap:.5em; font-size:.75rem; color:#777; margin-top:.5em; }
+    .hmscale i { display:inline-block; width:9em; height:.7em; border-radius:2px;
+                 background:linear-gradient(90deg,#F2EFE8,#4E7D96,#092A4D); }
+    table.hm .ds { display:none; }
+    @media (max-width: 640px) { table.hm td.win, table.hm th.win, table.hm .dl { display:none; }
+      table.hm .ds { display:inline; } table.hm th:first-child, table.hm td:first-child { width:4.2em; } }
   </style>
 </head>
 <body>
@@ -89,6 +106,13 @@
   <div class="cards" id="dow"></div>
   <p class="note">"Same-day tickets" = tickets sold on the visit day itself (walk-up + same-day online), measured
      from the first data snapshot of the day. Builds up as the pipeline runs; blank until enough history exists.</p>
+
+  <h2>Hourly attendance by day of week <span class="meta" id="hmwin"></span></h2>
+  <div class="hmctl" id="hmctl"></div>
+  <div class="hmwrap" id="hourly"><p class="note">Loading…</p></div>
+  <div class="hmscale"><span>fewer</span><i></i><span>more</span>
+    <span style="margin-left:1em"><b style="display:inline-block;width:.8em;height:.8em;outline:2px solid var(--accent);outline-offset:-2px"></b> busiest hour that day</span></div>
+  <p class="note" id="hmnote"></p>
 
   <h2>Recent days</h2>
   <div id="recent"></div>
@@ -417,6 +441,128 @@
   }
   rec.push("</table></div>");
   document.getElementById("recent").innerHTML = rec.join("");
+})();
+
+/* Hourly attendance heatmap (data/hourly.json). Independent of the main
+   script so a missing or stale file never blocks the rest of the monitor. */
+(async function () {
+  const el = document.getElementById("hourly");
+  let H;
+  try {
+    H = await fetch("data/hourly.json?t=" + Math.floor(Date.now() / 60000)).then(r => {
+      if (!r.ok) throw new Error(r.status); return r.json(); });
+  } catch (e) {
+    el.innerHTML = "<p class='note'>Hourly data not available yet — it is written on the next pipeline run.</p>";
+    return;
+  }
+  const dates = Object.keys(H.days || {}).sort();
+  if (!dates.length) { el.innerHTML = "<p class='note'>No completed days with timed tickets yet.</p>"; return; }
+
+  const ORDER = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  const dowOf = (iso) => ORDER[(new Date(iso + "T12:00:00").getDay() + 6) % 7];
+  const hl = (h) => (h % 12 || 12) + (h < 12 ? " AM" : " PM");
+  const hs = (h) => (h % 12 || 12) + (h < 12 ? "a" : "p");
+  const md = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const last = dates[dates.length - 1];
+  const minus = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() - n);
+    return d.toISOString().slice(0, 10); };
+
+  // Range options: season, trailing windows, then each calendar month present.
+  const ranges = [{ id: "season", label: "Season to date", from: dates[0], to: last },
+                  { id: "8w", label: "Last 8 weeks", from: minus(last, 55), to: last },
+                  { id: "4w", label: "Last 4 weeks", from: minus(last, 27), to: last }];
+  const months = [...new Set(dates.map(d => d.slice(0, 7)))].reverse();
+  for (const m of months) ranges.push({ id: m, label: new Date(m + "-15T12:00:00")
+    .toLocaleDateString("en-US", { month: "long", year: "numeric" }), from: m + "-01", to: m + "-31" });
+
+  const sel = (id, label, opts) => `<label>${label} <select id="${id}">` +
+    opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join("") + "</select></label>";
+  document.getElementById("hmctl").innerHTML =
+    sel("hmRange", "Range", ranges.map(r => [r.id, r.label])) +
+    sel("hmMetric", "Count", [["1", "Checked in"], ["0", "Tickets sold"]]) +
+    sel("hmView", "Show", [["0", "Arrivals by entry time"], ["2", "Est. on site (2-hr visit)"],
+                           ["1", "Est. on site (1-hr visit)"], ["3", "Est. on site (3-hr visit)"]]);
+
+  function shade(t) {           // single-hue sequential: sand -> slate -> Night Sky
+    const stops = [[242,239,232],[78,125,150],[9,42,77]];
+    const x = Math.max(0, Math.min(1, t)) * 2, i = Math.min(1, Math.floor(x)), f = x - i;
+    const c = stops[i].map((v, k) => Math.round(v + (stops[i + 1][k] - v) * f));
+    return `rgb(${c.join(",")})`;
+  }
+
+  function render() {
+    const r = ranges.find(x => x.id === document.getElementById("hmRange").value);
+    const metric = +document.getElementById("hmMetric").value;
+    const dwell = +document.getElementById("hmView").value;
+    const inRange = dates.filter(d => d >= r.from && d <= r.to);
+
+    // Sum per weekday-hour, count operating days per weekday.
+    const sum = {}, nDays = {}, hoursSeen = new Set();
+    for (const d of inRange) {
+      const w = dowOf(d); nDays[w] = (nDays[w] || 0) + 1;
+      sum[w] = sum[w] || {};
+      for (const [h, v] of Object.entries(H.days[d])) {
+        const v0 = v[metric] || 0, hh = +h;
+        const span = dwell ? dwell : 1;
+        for (let k = 0; k < span; k++) {
+          sum[w][hh + k] = (sum[w][hh + k] || 0) + v0;
+          hoursSeen.add(hh + k);
+        }
+      }
+    }
+    // Est. on-site can spill past closing; clip to an hour after the last entry.
+    const entryHours = new Set();
+    inRange.forEach(d => Object.keys(H.days[d]).forEach(h => entryHours.add(+h)));
+    const maxEntry = Math.max(...entryHours), minEntry = Math.min(...entryHours);
+    const hours = [...hoursSeen].filter(h => h >= minEntry && h <= maxEntry + (dwell ? 1 : 0)).sort((a, b) => a - b);
+
+    const rows = ORDER.filter(w => nDays[w]);
+    const avg = (w, h) => (sum[w][h] || 0) / nDays[w];
+    let max = 0;
+    rows.forEach(w => hours.forEach(h => { max = Math.max(max, avg(w, h)); }));
+    const totalDays = rows.reduce((a, w) => a + nDays[w], 0);
+    const allAvg = (h) => rows.reduce((a, w) => a + (sum[w][h] || 0), 0) / (totalDays || 1);
+
+    const unit = metric ? "checked in" : "tickets";
+    const what = dwell ? `est. on site, ${dwell}-hr visit` : "arriving";
+    function bestWindow(fn) {    // best 2 consecutive hours by the current measure
+      let best = null;
+      for (let i = 0; i < hours.length - 1; i++) {
+        if (hours[i + 1] !== hours[i] + 1) continue;
+        const v = fn(hours[i]) + fn(hours[i + 1]);
+        if (!best || v > best.v) best = { h: hours[i], v };
+      }
+      return best ? `${hs(best.h)}–${hs(best.h + 2)}` : "–";
+    }
+    function row(label, n, fn, cls, short) {
+      const vals = hours.map(fn), peak = Math.max(...vals);
+      return `<tr class="${cls || ""}"><td><span class="dl">${label}</span><span class="ds">${short || label.slice(0, 3)}</span> <span class="meta">${n ? "n=" + n : ""}</span></td>` +
+        hours.map((h, i) => {
+          const v = vals[i], t = max ? v / max : 0;
+          return `<td class="c${v === peak && v > 0 ? " pk" : ""}" style="background:${shade(t)};color:${t > .5 ? "#fff" : "#25282A"}"` +
+            ` title="${label}, ${hl(h)}: avg ${Math.round(v)} ${unit} per day (${what})">${v >= 0.5 ? Math.round(v) : "·"}</td>`;
+        }).join("") + `<td class="win">${bestWindow(fn)}</td></tr>`;
+    }
+    el.innerHTML = `<table class="hm"><tr><th>Day</th>` + hours.map(h => `<th>${hs(h)}</th>`).join("") +
+      `<th class="win">Busiest 2 hrs</th></tr>` +
+      rows.map(w => row(w, nDays[w], h => avg(w, h))).join("") +
+      row("All open days", totalDays, allAvg, "all", "All") + "</table>";
+
+    document.getElementById("hmwin").textContent = `— ${md(inRange[0] || r.from)} to ${md(inRange[inRange.length - 1] || r.to)}`;
+    const untimed = Object.entries(H.untimedEvents || {});
+    document.getElementById("hmnote").innerHTML =
+      `Average ${unit} per operating day, by hour (Mountain Time), from ACME. n = number of that weekday in the range. ` +
+      `Every entry slot counts toward the hour it starts in (1:15 and 1:45 both count as 1 PM). ` +
+      `Check-ins are filed under the ticket's entry time, not the moment it was scanned. ` +
+      `"Est. on site" carries each arrival forward for the chosen visit length. It's a planning estimate: ` +
+      `no one has measured how long visits actually last. ` +
+      (untimed.length ? `Not shown: ${untimed.map(([n, v]) => `${n} (${v.tickets.toLocaleString("en-US")} tickets)`).join(", ")} ` +
+        `— these have no entry time, so they can't be placed by hour. ` : "") +
+      (H.mock ? "<strong>Sample data — not live.</strong> " : "") +
+      `Refreshed ${new Date(H.generatedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}.`;
+  }
+  ["hmRange", "hmMetric", "hmView"].forEach(id => document.getElementById(id).addEventListener("change", render));
+  render();
 })();
 </script>
 </main>
