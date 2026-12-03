@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T23:55:03.698637-07:00",
+ "generatedAt": "2026-12-03T00:18:31.958800-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,25 +7,25 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-02T23:55:03.698637-07:00",
+ "salesGeneratedAt": "2026-12-03T00:18:31.958800-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 187693,
-   "arrivedToDate": 186466,
-   "futureArrivals": 1227,
+   "sold": 187695,
+   "arrivedToDate": 186530,
+   "futureArrivals": 1165,
    "checkedIn": 156635,
    "checkedInToDate": 156633
   },
   "today": {
-   "sold": 120,
-   "checkedIn": 105
+   "sold": 64,
+   "checkedIn": 0
   },
   "byEventName": {
    "General Admission": {
-    "sold": 180267,
-    "arrivedToDate": 179122,
-    "futureArrivals": 1145,
+    "sold": 180269,
+    "arrivedToDate": 179186,
+    "futureArrivals": 1083,
     "checkedIn": 152669,
     "checkedInToDate": 152669
    },
@@ -602,7 +602,7 @@
     "checkedIn": 105
    },
    "2026-12-03": {
-    "sold": 62,
+    "sold": 64,
     "checkedIn": 0
    },
    "2026-12-04": {
@@ -692,20 +692,20 @@
   }
  },
  "inventory": {
-  "ytdSoldCompletedDays": 165490,
-  "todaySold": 122,
-  "ytdSoldIncludingToday": 165612,
-  "outstandingFutureSold": 3971,
-  "todayFutureSlotsSold": 0,
+  "ytdSoldCompletedDays": 165612,
+  "todaySold": 62,
+  "ytdSoldIncludingToday": 165674,
+  "outstandingFutureSold": 3973,
+  "todayFutureSlotsSold": 62,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
-  "capacity": 231596,
-  "sold": 165490,
+  "capacity": 232971,
+  "sold": 165612,
   "pct": 71,
-  "days": 137,
+  "days": 138,
   "firstDay": "2026-07-04",
-  "lastDay": "2026-11-29",
+  "lastDay": "2026-12-02",
   "note": "Admissions sold / admissions offered, completed days only, from the Events report. Capacity utilisation, not a ticket count."
  }
 }
