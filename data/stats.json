@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T11:20:14.535538-07:00",
+ "generatedAt": "2026-12-05T11:34:44.079664-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-05T11:20:14.535538-07:00",
+ "salesGeneratedAt": "2026-12-05T11:34:44.079664-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 188030,
-   "arrivedToDate": 187084,
-   "futureArrivals": 946,
-   "checkedIn": 157043,
-   "checkedInToDate": 157041
+   "sold": 188035,
+   "arrivedToDate": 187086,
+   "futureArrivals": 949,
+   "checkedIn": 157048,
+   "checkedInToDate": 157046
   },
   "today": {
-   "sold": 247,
-   "checkedIn": 162
+   "sold": 249,
+   "checkedIn": 167
   },
   "byEventName": {
    "General Admission": {
-    "sold": 180602,
-    "arrivedToDate": 179738,
-    "futureArrivals": 864,
-    "checkedIn": 153075,
-    "checkedInToDate": 153075
+    "sold": 180607,
+    "arrivedToDate": 179740,
+    "futureArrivals": 867,
+    "checkedIn": 153080,
+    "checkedInToDate": 153080
    },
    "Walk-Up": {
     "sold": 4298,
@@ -610,11 +610,11 @@
     "checkedIn": 138
    },
    "2026-12-05": {
-    "sold": 247,
-    "checkedIn": 162
+    "sold": 249,
+    "checkedIn": 167
    },
    "2026-12-06": {
-    "sold": 72,
+    "sold": 75,
     "checkedIn": 0
    },
    "2026-12-09": {
@@ -693,10 +693,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 165922,
-  "todaySold": 237,
-  "ytdSoldIncludingToday": 166159,
-  "outstandingFutureSold": 4573,
-  "todayFutureSlotsSold": 116,
+  "todaySold": 243,
+  "ytdSoldIncludingToday": 166165,
+  "outstandingFutureSold": 4550,
+  "todayFutureSlotsSold": 93,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
