@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T11:48:32.294297-07:00",
+ "generatedAt": "2026-12-06T12:07:07.260542-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-06T11:48:32.294297-07:00",
+ "salesGeneratedAt": "2026-12-06T12:07:07.260542-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 188197,
-   "arrivedToDate": 187294,
-   "futureArrivals": 903,
-   "checkedIn": 157302,
-   "checkedInToDate": 157300
+   "sold": 188206,
+   "arrivedToDate": 187296,
+   "futureArrivals": 910,
+   "checkedIn": 157304,
+   "checkedInToDate": 157302
   },
   "today": {
-   "sold": 144,
-   "checkedIn": 126
+   "sold": 146,
+   "checkedIn": 128
   },
   "byEventName": {
    "General Admission": {
-    "sold": 180769,
-    "arrivedToDate": 179948,
-    "futureArrivals": 821,
-    "checkedIn": 153334,
-    "checkedInToDate": 153334
+    "sold": 180778,
+    "arrivedToDate": 179950,
+    "futureArrivals": 828,
+    "checkedIn": 153336,
+    "checkedInToDate": 153336
    },
    "Walk-Up": {
     "sold": 4298,
@@ -614,8 +614,8 @@
     "checkedIn": 295
    },
    "2026-12-06": {
-    "sold": 144,
-    "checkedIn": 126
+    "sold": 146,
+    "checkedIn": 128
    },
    "2026-12-09": {
     "sold": 168,
@@ -626,7 +626,7 @@
     "checkedIn": 0
    },
    "2026-12-11": {
-    "sold": 45,
+    "sold": 47,
     "checkedIn": 0
    },
    "2026-12-12": {
@@ -654,7 +654,7 @@
     "checkedIn": 0
    },
    "2026-12-20": {
-    "sold": 11,
+    "sold": 16,
     "checkedIn": 0
    },
    "2026-12-23": {
@@ -693,10 +693,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 166229,
-  "todaySold": 136,
-  "ytdSoldIncludingToday": 166365,
+  "todaySold": 140,
+  "ytdSoldIncludingToday": 166369,
   "outstandingFutureSold": 4465,
-  "todayFutureSlotsSold": 36,
+  "todayFutureSlotsSold": 27,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
