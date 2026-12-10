@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T10:09:47.937143-07:00",
+ "generatedAt": "2026-12-10T10:22:47.461341-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-10T10:09:47.937143-07:00",
+ "salesGeneratedAt": "2026-12-10T10:22:47.461341-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 188551,
-   "arrivedToDate": 187683,
+   "sold": 188557,
+   "arrivedToDate": 187689,
    "futureArrivals": 868,
-   "checkedIn": 157485,
-   "checkedInToDate": 157483
+   "checkedIn": 157506,
+   "checkedInToDate": 157504
   },
   "today": {
-   "sold": 107,
-   "checkedIn": 37
+   "sold": 113,
+   "checkedIn": 58
   },
   "byEventName": {
    "General Admission": {
-    "sold": 181123,
-    "arrivedToDate": 180337,
+    "sold": 181129,
+    "arrivedToDate": 180343,
     "futureArrivals": 786,
-    "checkedIn": 153517,
-    "checkedInToDate": 153517
+    "checkedIn": 153538,
+    "checkedInToDate": 153538
    },
    "Walk-Up": {
     "sold": 4298,
@@ -622,8 +622,8 @@
     "checkedIn": 88
    },
    "2026-12-10": {
-    "sold": 107,
-    "checkedIn": 37
+    "sold": 113,
+    "checkedIn": 58
    },
    "2026-12-11": {
     "sold": 90,
@@ -693,10 +693,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 166638,
-  "todaySold": 97,
-  "ytdSoldIncludingToday": 166735,
-  "outstandingFutureSold": 5308,
-  "todayFutureSlotsSold": 84,
+  "todaySold": 103,
+  "ytdSoldIncludingToday": 166741,
+  "outstandingFutureSold": 5314,
+  "todayFutureSlotsSold": 90,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
