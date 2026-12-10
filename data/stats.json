@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T09:49:04.633745-07:00",
+ "generatedAt": "2026-12-10T10:09:47.937143-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-10T09:49:04.633745-07:00",
+ "salesGeneratedAt": "2026-12-10T10:09:47.937143-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 188534,
-   "arrivedToDate": 187670,
-   "futureArrivals": 864,
-   "checkedIn": 157474,
-   "checkedInToDate": 157472
+   "sold": 188551,
+   "arrivedToDate": 187683,
+   "futureArrivals": 868,
+   "checkedIn": 157485,
+   "checkedInToDate": 157483
   },
   "today": {
-   "sold": 94,
-   "checkedIn": 26
+   "sold": 107,
+   "checkedIn": 37
   },
   "byEventName": {
    "General Admission": {
-    "sold": 181106,
-    "arrivedToDate": 180324,
-    "futureArrivals": 782,
-    "checkedIn": 153506,
-    "checkedInToDate": 153506
+    "sold": 181123,
+    "arrivedToDate": 180337,
+    "futureArrivals": 786,
+    "checkedIn": 153517,
+    "checkedInToDate": 153517
    },
    "Walk-Up": {
     "sold": 4298,
@@ -622,8 +622,8 @@
     "checkedIn": 88
    },
    "2026-12-10": {
-    "sold": 94,
-    "checkedIn": 26
+    "sold": 107,
+    "checkedIn": 37
    },
    "2026-12-11": {
     "sold": 90,
@@ -658,7 +658,7 @@
     "checkedIn": 0
    },
    "2026-12-23": {
-    "sold": 91,
+    "sold": 95,
     "checkedIn": 0
    },
    "2026-12-24": {
@@ -693,9 +693,9 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 166638,
-  "todaySold": 84,
-  "ytdSoldIncludingToday": 166722,
-  "outstandingFutureSold": 5304,
+  "todaySold": 97,
+  "ytdSoldIncludingToday": 166735,
+  "outstandingFutureSold": 5308,
   "todayFutureSlotsSold": 84,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
