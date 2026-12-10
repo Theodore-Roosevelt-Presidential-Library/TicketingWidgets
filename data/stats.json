@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T23:48:23.049278-07:00",
+ "generatedAt": "2026-12-10T00:12:53.921659-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-09T23:48:23.049278-07:00",
+ "salesGeneratedAt": "2026-12-10T00:12:53.921659-07:00",
  "salesStale": false,
  "sales": {
   "total": {
    "sold": 188513,
-   "arrivedToDate": 187576,
-   "futureArrivals": 937,
+   "arrivedToDate": 187659,
+   "futureArrivals": 854,
    "checkedIn": 157453,
-   "checkedInToDate": 157446
+   "checkedInToDate": 157451
   },
   "today": {
-   "sold": 230,
-   "checkedIn": 88
+   "sold": 83,
+   "checkedIn": 5
   },
   "byEventName": {
    "General Admission": {
     "sold": 181085,
-    "arrivedToDate": 180230,
-    "futureArrivals": 855,
+    "arrivedToDate": 180313,
+    "futureArrivals": 772,
     "checkedIn": 153485,
-    "checkedInToDate": 153480
+    "checkedInToDate": 153485
    },
    "Walk-Up": {
     "sold": 4298,
@@ -692,20 +692,20 @@
   }
  },
  "inventory": {
-  "ytdSoldCompletedDays": 166415,
-  "todaySold": 223,
-  "ytdSoldIncludingToday": 166638,
+  "ytdSoldCompletedDays": 166638,
+  "todaySold": 73,
+  "ytdSoldIncludingToday": 166711,
   "outstandingFutureSold": 5277,
-  "todayFutureSlotsSold": 0,
+  "todayFutureSlotsSold": 73,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
-  "capacity": 238224,
-  "sold": 166415,
+  "capacity": 239599,
+  "sold": 166638,
   "pct": 70,
-  "days": 142,
+  "days": 143,
   "firstDay": "2026-07-04",
-  "lastDay": "2026-12-06",
+  "lastDay": "2026-12-09",
   "note": "Admissions sold / admissions offered, completed days only, from the Events report. Capacity utilisation, not a ticket count."
  }
 }
