@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T11:51:29.626830-07:00",
+ "generatedAt": "2026-12-10T12:08:52.626957-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-10T11:51:29.626830-07:00",
+ "salesGeneratedAt": "2026-12-10T12:08:52.626957-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 188582,
-   "arrivedToDate": 187704,
-   "futureArrivals": 878,
-   "checkedIn": 157540,
-   "checkedInToDate": 157538
+   "sold": 188588,
+   "arrivedToDate": 187708,
+   "futureArrivals": 880,
+   "checkedIn": 157544,
+   "checkedInToDate": 157542
   },
   "today": {
-   "sold": 128,
-   "checkedIn": 92
+   "sold": 132,
+   "checkedIn": 96
   },
   "byEventName": {
    "General Admission": {
-    "sold": 181154,
-    "arrivedToDate": 180358,
-    "futureArrivals": 796,
-    "checkedIn": 153572,
-    "checkedInToDate": 153572
+    "sold": 181160,
+    "arrivedToDate": 180362,
+    "futureArrivals": 798,
+    "checkedIn": 153576,
+    "checkedInToDate": 153576
    },
    "Walk-Up": {
     "sold": 4298,
@@ -622,11 +622,11 @@
     "checkedIn": 88
    },
    "2026-12-10": {
-    "sold": 128,
-    "checkedIn": 92
+    "sold": 132,
+    "checkedIn": 96
    },
    "2026-12-11": {
-    "sold": 90,
+    "sold": 92,
     "checkedIn": 0
    },
    "2026-12-12": {
@@ -693,10 +693,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 166638,
-  "todaySold": 117,
-  "ytdSoldIncludingToday": 166755,
-  "outstandingFutureSold": 5275,
-  "todayFutureSlotsSold": 41,
+  "todaySold": 121,
+  "ytdSoldIncludingToday": 166759,
+  "outstandingFutureSold": 5274,
+  "todayFutureSlotsSold": 36,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
