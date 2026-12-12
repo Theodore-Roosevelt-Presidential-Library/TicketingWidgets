@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T12:48:33.164285-07:00",
+ "generatedAt": "2026-12-12T13:09:49.970137-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-12T12:48:33.164285-07:00",
+ "salesGeneratedAt": "2026-12-12T13:09:49.970137-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 188881,
-   "arrivedToDate": 188156,
-   "futureArrivals": 725,
-   "checkedIn": 157868,
-   "checkedInToDate": 157866
+   "sold": 188915,
+   "arrivedToDate": 188185,
+   "futureArrivals": 730,
+   "checkedIn": 157903,
+   "checkedInToDate": 157901
   },
   "today": {
-   "sold": 271,
-   "checkedIn": 153
+   "sold": 300,
+   "checkedIn": 186
   },
   "byEventName": {
    "General Admission": {
-    "sold": 181452,
-    "arrivedToDate": 180734,
-    "futureArrivals": 718,
-    "checkedIn": 153899,
-    "checkedInToDate": 153899
+    "sold": 181486,
+    "arrivedToDate": 180763,
+    "futureArrivals": 723,
+    "checkedIn": 153934,
+    "checkedInToDate": 153934
    },
    "Walk-Up": {
     "sold": 4299,
@@ -283,7 +283,7 @@
    },
    "2026-09-01": {
     "sold": 1723,
-    "checkedIn": 1395
+    "checkedIn": 1397
    },
    "2026-09-02": {
     "sold": 1685,
@@ -630,11 +630,11 @@
     "checkedIn": 135
    },
    "2026-12-12": {
-    "sold": 271,
-    "checkedIn": 153
+    "sold": 300,
+    "checkedIn": 186
    },
    "2026-12-13": {
-    "sold": 42,
+    "sold": 43,
     "checkedIn": 0
    },
    "2026-12-16": {
@@ -666,7 +666,7 @@
     "checkedIn": 2
    },
    "2026-12-26": {
-    "sold": 94,
+    "sold": 98,
     "checkedIn": 0
    },
    "2026-12-27": {
@@ -693,10 +693,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 166926,
-  "todaySold": 184,
-  "ytdSoldIncludingToday": 167110,
-  "outstandingFutureSold": 5245,
-  "todayFutureSlotsSold": 43,
+  "todaySold": 211,
+  "ytdSoldIncludingToday": 167137,
+  "outstandingFutureSold": 5274,
+  "todayFutureSlotsSold": 67,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
