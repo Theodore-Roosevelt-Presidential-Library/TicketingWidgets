@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T10:35:10.274768-07:00",
+ "generatedAt": "2026-12-13T10:48:37.271877-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-13T10:35:10.274768-07:00",
+ "salesGeneratedAt": "2026-12-13T10:48:37.271877-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 188996,
-   "arrivedToDate": 188281,
-   "futureArrivals": 715,
-   "checkedIn": 157976,
-   "checkedInToDate": 157974
+   "sold": 189005,
+   "arrivedToDate": 188289,
+   "futureArrivals": 716,
+   "checkedIn": 157979,
+   "checkedInToDate": 157977
   },
   "today": {
-   "sold": 82,
-   "checkedIn": 37
+   "sold": 90,
+   "checkedIn": 40
   },
   "byEventName": {
    "General Admission": {
-    "sold": 181567,
-    "arrivedToDate": 180859,
-    "futureArrivals": 708,
-    "checkedIn": 154007,
-    "checkedInToDate": 154007
+    "sold": 181576,
+    "arrivedToDate": 180867,
+    "futureArrivals": 709,
+    "checkedIn": 154010,
+    "checkedInToDate": 154010
    },
    "Walk-Up": {
     "sold": 4299,
@@ -634,11 +634,11 @@
     "checkedIn": 222
    },
    "2026-12-13": {
-    "sold": 82,
-    "checkedIn": 37
+    "sold": 90,
+    "checkedIn": 40
    },
    "2026-12-16": {
-    "sold": 135,
+    "sold": 136,
     "checkedIn": 0
    },
    "2026-12-17": {
@@ -693,10 +693,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 167147,
-  "todaySold": 78,
-  "ytdSoldIncludingToday": 167225,
-  "outstandingFutureSold": 5265,
-  "todayFutureSlotsSold": 52,
+  "todaySold": 86,
+  "ytdSoldIncludingToday": 167233,
+  "outstandingFutureSold": 5274,
+  "todayFutureSlotsSold": 60,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
