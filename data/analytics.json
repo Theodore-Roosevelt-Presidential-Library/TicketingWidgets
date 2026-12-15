@@ -1,17 +1,8 @@
 {
-  "generatedAt": "2026-12-14T23:49:21.209036-07:00",
+  "generatedAt": "2026-12-15T00:12:37.722079-07:00",
   "lookbackDays": 15,
-  "windowEnd": "2026-12-14",
+  "windowEnd": "2026-12-15",
   "recentDays": [
-    {
-      "date": "2026-11-29",
-      "dow": "Sunday",
-      "pctSold": 9,
-      "fullySoldOut": false,
-      "soldOutSlots": 0,
-      "slotCount": 15,
-      "dayOfTickets": 91
-    },
     {
       "date": "2026-12-02",
       "dow": "Wednesday",
@@ -104,32 +95,6 @@
     }
   ],
   "byDayOfWeek": {
-    "Sunday": {
-      "daysObserved": 3,
-      "medianFinalPctSold": 9,
-      "fullSelloutRate": 0.0,
-      "fullSelloutCount": 0,
-      "medianDayOfTickets": 91,
-      "slotSelloutRate": {
-        "09:00": 0.0,
-        "09:30": 0.0,
-        "10:00": 0.0,
-        "10:30": 0.0,
-        "11:00": 0.0,
-        "11:30": 0.0,
-        "12:00": 0.0,
-        "12:30": 0.0,
-        "13:00": 0.0,
-        "13:30": 0.0,
-        "14:00": 0.0,
-        "14:30": 0.0,
-        "15:00": 0.0,
-        "15:30": 0.0,
-        "16:00": 0.0
-      },
-      "typicalFirstAvailableAtEndOfDay": "9:00 AM",
-      "observedFullSelloutClockTimes": null
-    },
     "Wednesday": {
       "daysObserved": 2,
       "medianFinalPctSold": 12,
@@ -224,11 +189,33 @@
       },
       "typicalFirstAvailableAtEndOfDay": "9:00 AM",
       "observedFullSelloutClockTimes": null
+    },
+    "Sunday": {
+      "daysObserved": 2,
+      "medianFinalPctSold": 10,
+      "fullSelloutRate": 0.0,
+      "fullSelloutCount": 0,
+      "medianDayOfTickets": 86,
+      "slotSelloutRate": {
+        "09:00": 0.0,
+        "09:30": 0.0,
+        "10:00": 0.0,
+        "10:30": 0.0,
+        "11:00": 0.0,
+        "11:30": 0.0,
+        "12:00": 0.0,
+        "12:30": 0.0,
+        "13:00": 0.0,
+        "13:30": 0.0,
+        "14:00": 0.0
+      },
+      "typicalFirstAvailableAtEndOfDay": "9:00 AM",
+      "observedFullSelloutClockTimes": null
     }
   },
   "monthOutlook": {
     "heading": "What to Expect in December",
-    "text": "December has had good availability, with daily ticket sales at a median 11% of capacity over the last 11 days. Advance tickets guarantee an entry time.",
-    "updatedAt": "2026-12-14T23:49:21.210966-07:00"
+    "text": "December has had good availability, with daily ticket sales at a median 12% of capacity over the last 10 days. Advance tickets guarantee an entry time.",
+    "updatedAt": "2026-12-15T00:12:37.725071-07:00"
   }
 }
