@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T09:48:29.455675-07:00",
+ "generatedAt": "2026-12-19T10:06:01.569192-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-19T09:48:29.455675-07:00",
+ "salesGeneratedAt": "2026-12-19T10:06:01.569192-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 189528,
-   "arrivedToDate": 188941,
-   "futureArrivals": 587,
-   "checkedIn": 158362,
-   "checkedInToDate": 158360
+   "sold": 189534,
+   "arrivedToDate": 188945,
+   "futureArrivals": 589,
+   "checkedIn": 158372,
+   "checkedInToDate": 158370
   },
   "today": {
-   "sold": 147,
-   "checkedIn": 29
+   "sold": 151,
+   "checkedIn": 39
   },
   "byEventName": {
    "General Admission": {
-    "sold": 182088,
-    "arrivedToDate": 181508,
-    "futureArrivals": 580,
-    "checkedIn": 154382,
-    "checkedInToDate": 154382
+    "sold": 182094,
+    "arrivedToDate": 181512,
+    "futureArrivals": 582,
+    "checkedIn": 154392,
+    "checkedInToDate": 154392
    },
    "Walk-Up": {
     "sold": 4310,
@@ -650,11 +650,11 @@
     "checkedIn": 92
    },
    "2026-12-19": {
-    "sold": 147,
-    "checkedIn": 29
+    "sold": 151,
+    "checkedIn": 39
    },
    "2026-12-20": {
-    "sold": 85,
+    "sold": 87,
     "checkedIn": 0
    },
    "2026-12-23": {
@@ -693,10 +693,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 167594,
-  "todaySold": 142,
-  "ytdSoldIncludingToday": 167736,
-  "outstandingFutureSold": 5851,
-  "todayFutureSlotsSold": 142,
+  "todaySold": 144,
+  "ytdSoldIncludingToday": 167738,
+  "outstandingFutureSold": 5833,
+  "todayFutureSlotsSold": 122,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
