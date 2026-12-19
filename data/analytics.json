@@ -1,17 +1,8 @@
 {
-  "generatedAt": "2026-12-18T23:48:39.455853-07:00",
+  "generatedAt": "2026-12-19T00:07:46.301371-07:00",
   "lookbackDays": 15,
-  "windowEnd": "2026-12-18",
+  "windowEnd": "2026-12-19",
   "recentDays": [
-    {
-      "date": "2026-12-03",
-      "dow": "Thursday",
-      "pctSold": 8,
-      "fullySoldOut": false,
-      "soldOutSlots": 0,
-      "slotCount": 11,
-      "dayOfTickets": 48
-    },
     {
       "date": "2026-12-04",
       "dow": "Friday",
@@ -101,41 +92,21 @@
       "soldOutSlots": 0,
       "slotCount": 18,
       "dayOfTickets": 50
+    },
+    {
+      "date": "2026-12-18",
+      "dow": "Friday",
+      "pctSold": 7,
+      "fullySoldOut": false,
+      "soldOutSlots": 0,
+      "slotCount": 11,
+      "dayOfTickets": 51
     }
   ],
   "byDayOfWeek": {
-    "Thursday": {
-      "daysObserved": 3,
-      "medianFinalPctSold": 7,
-      "fullSelloutRate": 0.0,
-      "fullSelloutCount": 0,
-      "medianDayOfTickets": 50,
-      "slotSelloutRate": {
-        "09:00": 0.0,
-        "09:30": 0.0,
-        "10:00": 0.0,
-        "10:30": 0.0,
-        "11:00": 0.0,
-        "11:30": 0.0,
-        "12:00": 0.0,
-        "12:30": 0.0,
-        "13:00": 0.0,
-        "13:30": 0.0,
-        "14:00": 0.0,
-        "15:00": 0.0,
-        "15:30": 0.0,
-        "16:00": 0.0,
-        "16:30": 0.0,
-        "17:00": 0.0,
-        "17:30": 0.0,
-        "18:00": 0.0
-      },
-      "typicalFirstAvailableAtEndOfDay": "9:00 AM",
-      "observedFullSelloutClockTimes": null
-    },
     "Friday": {
-      "daysObserved": 2,
-      "medianFinalPctSold": 14,
+      "daysObserved": 3,
+      "medianFinalPctSold": 11,
       "fullSelloutRate": 0.0,
       "fullSelloutCount": 0,
       "medianDayOfTickets": 51,
@@ -149,7 +120,7 @@
         "12:00": 0.0,
         "12:30": 0.0,
         "13:00": 0.0,
-        "13:30": 0.5,
+        "13:30": 0.33,
         "14:00": 0.0
       },
       "typicalFirstAvailableAtEndOfDay": "9:00 AM",
@@ -220,11 +191,40 @@
       },
       "typicalFirstAvailableAtEndOfDay": "9:00 AM",
       "observedFullSelloutClockTimes": null
+    },
+    "Thursday": {
+      "daysObserved": 2,
+      "medianFinalPctSold": 6,
+      "fullSelloutRate": 0.0,
+      "fullSelloutCount": 0,
+      "medianDayOfTickets": 59,
+      "slotSelloutRate": {
+        "09:00": 0.0,
+        "09:30": 0.0,
+        "10:00": 0.0,
+        "10:30": 0.0,
+        "11:00": 0.0,
+        "11:30": 0.0,
+        "12:00": 0.0,
+        "12:30": 0.0,
+        "13:00": 0.0,
+        "13:30": 0.0,
+        "14:00": 0.0,
+        "15:00": 0.0,
+        "15:30": 0.0,
+        "16:00": 0.0,
+        "16:30": 0.0,
+        "17:00": 0.0,
+        "17:30": 0.0,
+        "18:00": 0.0
+      },
+      "typicalFirstAvailableAtEndOfDay": "9:00 AM",
+      "observedFullSelloutClockTimes": null
     }
   },
   "monthOutlook": {
     "heading": "What to Expect in December",
     "text": "December has had good availability, with daily ticket sales at a median 11% of capacity over the last 11 days. Advance tickets guarantee an entry time.",
-    "updatedAt": "2026-12-18T23:48:39.457993-07:00"
+    "updatedAt": "2026-12-19T00:07:46.303728-07:00"
   }
 }
