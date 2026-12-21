@@ -1,118 +1,20 @@
 {
-  "generatedAt": "2026-12-20T23:47:11.307422-07:00",
+  "generatedAt": "2026-12-21T00:10:08.967192-07:00",
   "timezone": "America/Denver",
-  "today": "2026-12-20",
+  "today": "2026-12-21",
   "ticketsUrl": "https://www.trlibrary.com/tickets",
   "mock": null,
-  "bookingHorizon": null,
+  "bookingHorizon": {
+    "lastDate": "2027-12-19",
+    "daysOut": 363,
+    "label": "December 19, 2027",
+    "openDays": 321,
+    "note": "Last date with General Admission events on the ACME calendar. Not a sell-out date \u2014 it is how far ahead the schedule is published."
+  },
   "days": [
     {
-      "date": "2026-12-20",
-      "dayLabel": "Today",
-      "closed": false,
-      "totalCapacity": 1375,
-      "totalSold": 199,
-      "pctSold": 14,
-      "soldOutSlots": 0,
-      "firstAvailable": null,
-      "status": "ended",
-      "selloutRisk": "none",
-      "riskNote": "Today's entries have ended.",
-      "riskReason": "Today's entries have ended",
-      "slots": [
-        {
-          "time": "09:00",
-          "label": "9:00 AM",
-          "capacity": 125,
-          "sold": 27,
-          "remaining": 98,
-          "status": "past"
-        },
-        {
-          "time": "09:30",
-          "label": "9:30 AM",
-          "capacity": 125,
-          "sold": 26,
-          "remaining": 99,
-          "status": "past"
-        },
-        {
-          "time": "10:00",
-          "label": "10:00 AM",
-          "capacity": 125,
-          "sold": 28,
-          "remaining": 97,
-          "status": "past"
-        },
-        {
-          "time": "10:30",
-          "label": "10:30 AM",
-          "capacity": 125,
-          "sold": 18,
-          "remaining": 107,
-          "status": "past"
-        },
-        {
-          "time": "11:00",
-          "label": "11:00 AM",
-          "capacity": 125,
-          "sold": 8,
-          "remaining": 117,
-          "status": "past"
-        },
-        {
-          "time": "11:30",
-          "label": "11:30 AM",
-          "capacity": 125,
-          "sold": 11,
-          "remaining": 114,
-          "status": "past"
-        },
-        {
-          "time": "12:00",
-          "label": "12:00 PM",
-          "capacity": 125,
-          "sold": 14,
-          "remaining": 111,
-          "status": "past"
-        },
-        {
-          "time": "12:30",
-          "label": "12:30 PM",
-          "capacity": 125,
-          "sold": 29,
-          "remaining": 96,
-          "status": "past"
-        },
-        {
-          "time": "13:00",
-          "label": "1:00 PM",
-          "capacity": 125,
-          "sold": 9,
-          "remaining": 116,
-          "status": "past"
-        },
-        {
-          "time": "13:30",
-          "label": "1:30 PM",
-          "capacity": 125,
-          "sold": 16,
-          "remaining": 109,
-          "status": "past"
-        },
-        {
-          "time": "14:00",
-          "label": "2:00 PM",
-          "capacity": 125,
-          "sold": 13,
-          "remaining": 112,
-          "status": "past"
-        }
-      ]
-    },
-    {
       "date": "2026-12-21",
-      "dayLabel": "Tomorrow",
+      "dayLabel": "Today",
       "closed": true,
       "slots": [],
       "closedReason": "Closed Mondays (Winter hours)",
@@ -127,7 +29,7 @@
     },
     {
       "date": "2026-12-22",
-      "dayLabel": "Tue Dec 22",
+      "dayLabel": "Tomorrow",
       "closed": true,
       "slots": [],
       "closedReason": "Closed Tuesdays (Winter hours)",
@@ -570,6 +472,21 @@
           "status": "available"
         }
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "dayLabel": "Mon Dec 28",
+      "closed": true,
+      "slots": [],
+      "closedReason": "Closed Mondays (Winter hours)",
+      "status": "closed",
+      "selloutRisk": "none",
+      "riskNote": "Closed \u2014 Closed Mondays (Winter hours)",
+      "totalCapacity": 0,
+      "totalSold": 0,
+      "pctSold": 0,
+      "soldOutSlots": 0,
+      "firstAvailable": null
     }
   ]
 }
