@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generatedAt": "2026-12-20T14:08:45.503244-07:00",
+ "generatedAt": "2026-12-21T14:08:12.057985-07:00",
  "seasonStart": "2026-07-04",
  "regionStates": [
   "MN",
@@ -11,15 +11,15 @@
  ],
  "source": "ACME Transactions \u2014 Quantity by EventStartTime and customer address. Aggregated in ACME; no personal data is requested or stored.",
  "coverage": {
-  "tickets": 182079,
+  "tickets": 182081,
   "withAddress": 144534,
   "pct": 79,
   "note": "Share of ticket sales carrying a usable address. Door sales rarely capture one, so percentages below are of tickets we can place, not of all visitors."
  },
  "current": {
-  "from": "2026-12-14",
-  "to": "2026-12-20",
-  "tickets": 934,
+  "from": "2026-12-15",
+  "to": "2026-12-21",
+  "tickets": 936,
   "known": 542,
   "intlTickets": 0,
   "topStates": [
@@ -1764,8 +1764,8 @@
   {
    "week": "2026-12-14",
    "label": "Dec 14",
-   "partial": true,
-   "tickets": 934,
+   "partial": false,
+   "tickets": 936,
    "known": 542,
    "unknownPct": 42,
    "buckets": {
@@ -2225,7 +2225,7 @@
   {
    "period": "2026-12",
    "label": "Dec 2026",
-   "tickets": 2819,
+   "tickets": 2821,
    "known": 1699,
    "unknownPct": 40,
    "buckets": {
@@ -2304,7 +2304,7 @@
   {
    "period": "2026",
    "label": "2026",
-   "tickets": 182079,
+   "tickets": 182081,
    "known": 144534,
    "unknownPct": 21,
    "buckets": {
@@ -2456,7 +2456,7 @@
      },
      {
       "month": "2026-12",
-      "tickets": 963,
+      "tickets": 967,
       "pct": 87
      }
     ]
