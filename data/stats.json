@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T23:49:51.169755-07:00",
+ "generatedAt": "2026-12-24T00:09:11.453490-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,34 +7,34 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-23T23:49:51.169755-07:00",
+ "salesGeneratedAt": "2026-12-24T00:09:11.453490-07:00",
  "salesStale": false,
  "sales": {
   "total": {
    "sold": 190275,
-   "arrivedToDate": 189648,
-   "futureArrivals": 627,
+   "arrivedToDate": 189727,
+   "futureArrivals": 548,
    "checkedIn": 159139,
-   "checkedInToDate": 159137
+   "checkedInToDate": 159139
   },
   "today": {
-   "sold": 391,
-   "checkedIn": 372
+   "sold": 79,
+   "checkedIn": 2
   },
   "byEventName": {
    "General Admission": {
     "sold": 182833,
-    "arrivedToDate": 182213,
-    "futureArrivals": 620,
+    "arrivedToDate": 182290,
+    "futureArrivals": 543,
     "checkedIn": 155157,
     "checkedInToDate": 155157
    },
    "Walk-Up": {
     "sold": 4312,
-    "arrivedToDate": 4310,
-    "futureArrivals": 2,
+    "arrivedToDate": 4312,
+    "futureArrivals": 0,
     "checkedIn": 2785,
-    "checkedInToDate": 2783
+    "checkedInToDate": 2785
    },
    "Flex Tickets": {
     "sold": 3130,
@@ -692,20 +692,20 @@
   }
  },
  "inventory": {
-  "ytdSoldCompletedDays": 168045,
-  "todaySold": 373,
-  "ytdSoldIncludingToday": 168418,
+  "ytdSoldCompletedDays": 168418,
+  "todaySold": 77,
+  "ytdSoldIncludingToday": 168495,
   "outstandingFutureSold": 6034,
-  "todayFutureSlotsSold": 0,
+  "todayFutureSlotsSold": 77,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
-  "capacity": 253724,
-  "sold": 168045,
+  "capacity": 255099,
+  "sold": 168418,
   "pct": 66,
-  "days": 152,
+  "days": 153,
   "firstDay": "2026-07-04",
-  "lastDay": "2026-12-20",
+  "lastDay": "2026-12-23",
   "note": "Admissions sold / admissions offered, completed days only, from the Events report. Capacity utilisation, not a ticket count."
  }
 }

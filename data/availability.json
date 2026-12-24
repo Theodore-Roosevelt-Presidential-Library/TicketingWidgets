@@ -1,118 +1,14 @@
 {
-  "generatedAt": "2026-12-23T23:49:58.296798-07:00",
+  "generatedAt": "2026-12-24T00:09:18.308482-07:00",
   "timezone": "America/Denver",
-  "today": "2026-12-23",
+  "today": "2026-12-24",
   "ticketsUrl": "https://www.trlibrary.com/tickets",
   "mock": null,
   "bookingHorizon": null,
   "days": [
     {
-      "date": "2026-12-23",
-      "dayLabel": "Today",
-      "closed": false,
-      "totalCapacity": 1375,
-      "totalSold": 373,
-      "pctSold": 27,
-      "soldOutSlots": 0,
-      "firstAvailable": null,
-      "status": "ended",
-      "selloutRisk": "none",
-      "riskNote": "Today's entries have ended.",
-      "riskReason": "Today's entries have ended",
-      "slots": [
-        {
-          "time": "09:00",
-          "label": "9:00 AM",
-          "capacity": 125,
-          "sold": 28,
-          "remaining": 97,
-          "status": "past"
-        },
-        {
-          "time": "09:30",
-          "label": "9:30 AM",
-          "capacity": 125,
-          "sold": 75,
-          "remaining": 50,
-          "status": "past"
-        },
-        {
-          "time": "10:00",
-          "label": "10:00 AM",
-          "capacity": 125,
-          "sold": 56,
-          "remaining": 69,
-          "status": "past"
-        },
-        {
-          "time": "10:30",
-          "label": "10:30 AM",
-          "capacity": 125,
-          "sold": 23,
-          "remaining": 102,
-          "status": "past"
-        },
-        {
-          "time": "11:00",
-          "label": "11:00 AM",
-          "capacity": 125,
-          "sold": 48,
-          "remaining": 77,
-          "status": "past"
-        },
-        {
-          "time": "11:30",
-          "label": "11:30 AM",
-          "capacity": 125,
-          "sold": 9,
-          "remaining": 116,
-          "status": "past"
-        },
-        {
-          "time": "12:00",
-          "label": "12:00 PM",
-          "capacity": 125,
-          "sold": 20,
-          "remaining": 105,
-          "status": "past"
-        },
-        {
-          "time": "12:30",
-          "label": "12:30 PM",
-          "capacity": 125,
-          "sold": 35,
-          "remaining": 90,
-          "status": "past"
-        },
-        {
-          "time": "13:00",
-          "label": "1:00 PM",
-          "capacity": 125,
-          "sold": 52,
-          "remaining": 73,
-          "status": "past"
-        },
-        {
-          "time": "13:30",
-          "label": "1:30 PM",
-          "capacity": 125,
-          "sold": 8,
-          "remaining": 117,
-          "status": "past"
-        },
-        {
-          "time": "14:00",
-          "label": "2:00 PM",
-          "capacity": 125,
-          "sold": 19,
-          "remaining": 106,
-          "status": "past"
-        }
-      ]
-    },
-    {
       "date": "2026-12-24",
-      "dayLabel": "Tomorrow",
+      "dayLabel": "Today",
       "closed": false,
       "totalCapacity": 1375,
       "totalSold": 77,
@@ -121,8 +17,8 @@
       "firstAvailable": "9:00 AM",
       "status": "available",
       "selloutRisk": "low",
-      "riskNote": "Good availability.",
-      "riskReason": "Good availability",
+      "riskNote": "Good availability today.",
+      "riskReason": "Good availability today",
       "slots": [
         {
           "time": "09:00",
@@ -216,7 +112,7 @@
     },
     {
       "date": "2026-12-25",
-      "dayLabel": "Fri Dec 25",
+      "dayLabel": "Tomorrow",
       "closed": true,
       "slots": [],
       "closedReason": "Christmas",
@@ -748,6 +644,21 @@
           "status": "available"
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "dayLabel": "Thu Dec 31",
+      "closed": true,
+      "slots": [],
+      "closedReason": "New Year's Eve",
+      "status": "closed",
+      "selloutRisk": "none",
+      "riskNote": "Closed \u2014 New Year's Eve",
+      "totalCapacity": 0,
+      "totalSold": 0,
+      "pctSold": 0,
+      "soldOutSlots": 0,
+      "firstAvailable": null
     }
   ]
 }
