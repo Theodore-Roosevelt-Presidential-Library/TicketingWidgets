@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T13:48:13.899260-07:00",
+ "generatedAt": "2026-12-26T14:06:44.989124-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-26T13:48:13.899260-07:00",
+ "salesGeneratedAt": "2026-12-26T14:06:44.989124-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 190910,
-   "arrivedToDate": 190414,
-   "futureArrivals": 496,
-   "checkedIn": 159848,
-   "checkedInToDate": 159848
+   "sold": 190920,
+   "arrivedToDate": 190420,
+   "futureArrivals": 500,
+   "checkedIn": 159875,
+   "checkedInToDate": 159875
   },
   "today": {
-   "sold": 649,
-   "checkedIn": 603
+   "sold": 655,
+   "checkedIn": 630
   },
   "byEventName": {
    "General Admission": {
-    "sold": 183468,
-    "arrivedToDate": 182977,
-    "futureArrivals": 491,
-    "checkedIn": 155866,
-    "checkedInToDate": 155866
+    "sold": 183478,
+    "arrivedToDate": 182983,
+    "futureArrivals": 495,
+    "checkedIn": 155893,
+    "checkedInToDate": 155893
    },
    "Walk-Up": {
     "sold": 4312,
@@ -666,11 +666,11 @@
     "checkedIn": 108
    },
    "2026-12-26": {
-    "sold": 649,
-    "checkedIn": 603
+    "sold": 655,
+    "checkedIn": 630
    },
    "2026-12-27": {
-    "sold": 161,
+    "sold": 165,
     "checkedIn": 0
    },
    "2026-12-28": {
@@ -693,10 +693,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 168528,
-  "todaySold": 632,
-  "ytdSoldIncludingToday": 169160,
-  "outstandingFutureSold": 6086,
-  "todayFutureSlotsSold": 137,
+  "todaySold": 638,
+  "ytdSoldIncludingToday": 169166,
+  "outstandingFutureSold": 6030,
+  "todayFutureSlotsSold": 77,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
