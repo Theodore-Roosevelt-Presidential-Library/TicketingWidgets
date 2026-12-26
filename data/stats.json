@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T10:34:15.194167-07:00",
+ "generatedAt": "2026-12-26T10:48:21.445948-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-26T10:34:15.194167-07:00",
+ "salesGeneratedAt": "2026-12-26T10:48:21.445948-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 190758,
-   "arrivedToDate": 190294,
-   "futureArrivals": 464,
-   "checkedIn": 159455,
-   "checkedInToDate": 159455
+   "sold": 190778,
+   "arrivedToDate": 190309,
+   "futureArrivals": 469,
+   "checkedIn": 159480,
+   "checkedInToDate": 159480
   },
   "today": {
-   "sold": 529,
-   "checkedIn": 210
+   "sold": 544,
+   "checkedIn": 235
   },
   "byEventName": {
    "General Admission": {
-    "sold": 183316,
-    "arrivedToDate": 182857,
-    "futureArrivals": 459,
-    "checkedIn": 155473,
-    "checkedInToDate": 155473
+    "sold": 183336,
+    "arrivedToDate": 182872,
+    "futureArrivals": 464,
+    "checkedIn": 155498,
+    "checkedInToDate": 155498
    },
    "Walk-Up": {
     "sold": 4312,
@@ -666,15 +666,15 @@
     "checkedIn": 108
    },
    "2026-12-26": {
-    "sold": 529,
-    "checkedIn": 210
+    "sold": 544,
+    "checkedIn": 235
    },
    "2026-12-27": {
     "sold": 145,
     "checkedIn": 0
    },
    "2026-12-28": {
-    "sold": 100,
+    "sold": 105,
     "checkedIn": 0
    },
    "2026-12-29": {
@@ -693,10 +693,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 168528,
-  "todaySold": 513,
-  "ytdSoldIncludingToday": 169041,
-  "outstandingFutureSold": 6353,
-  "todayFutureSlotsSold": 445,
+  "todaySold": 528,
+  "ytdSoldIncludingToday": 169056,
+  "outstandingFutureSold": 6373,
+  "todayFutureSlotsSold": 460,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
