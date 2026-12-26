@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T08:48:23.436454-07:00",
+ "generatedAt": "2026-12-26T09:07:44.060077-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-26T08:48:23.436454-07:00",
+ "salesGeneratedAt": "2026-12-26T09:07:44.060077-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 190679,
-   "arrivedToDate": 190230,
-   "futureArrivals": 449,
-   "checkedIn": 159245,
-   "checkedInToDate": 159245
+   "sold": 190690,
+   "arrivedToDate": 190235,
+   "futureArrivals": 455,
+   "checkedIn": 159265,
+   "checkedInToDate": 159265
   },
   "today": {
-   "sold": 465,
-   "checkedIn": 0
+   "sold": 470,
+   "checkedIn": 20
   },
   "byEventName": {
    "General Admission": {
-    "sold": 183237,
-    "arrivedToDate": 182793,
-    "futureArrivals": 444,
-    "checkedIn": 155263,
-    "checkedInToDate": 155263
+    "sold": 183248,
+    "arrivedToDate": 182798,
+    "futureArrivals": 450,
+    "checkedIn": 155283,
+    "checkedInToDate": 155283
    },
    "Walk-Up": {
     "sold": 4312,
@@ -666,11 +666,11 @@
     "checkedIn": 108
    },
    "2026-12-26": {
-    "sold": 465,
-    "checkedIn": 0
+    "sold": 470,
+    "checkedIn": 20
    },
    "2026-12-27": {
-    "sold": 134,
+    "sold": 138,
     "checkedIn": 0
    },
    "2026-12-28": {
@@ -686,7 +686,7 @@
     "checkedIn": 0
    },
    "2026-12-31": {
-    "sold": 47,
+    "sold": 49,
     "checkedIn": 0
    }
   }
@@ -695,7 +695,7 @@
   "ytdSoldCompletedDays": 168528,
   "todaySold": 456,
   "ytdSoldIncludingToday": 168984,
-  "outstandingFutureSold": 6342,
+  "outstandingFutureSold": 6346,
   "todayFutureSlotsSold": 456,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
