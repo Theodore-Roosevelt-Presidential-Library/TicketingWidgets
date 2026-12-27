@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T12:48:22.242070-07:00",
+ "generatedAt": "2026-12-27T13:07:38.872335-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-27T12:48:22.242070-07:00",
+ "salesGeneratedAt": "2026-12-27T13:07:38.872335-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 191304,
-   "arrivedToDate": 190853,
-   "futureArrivals": 451,
-   "checkedIn": 160220,
-   "checkedInToDate": 160220
+   "sold": 191321,
+   "arrivedToDate": 190867,
+   "futureArrivals": 454,
+   "checkedIn": 160244,
+   "checkedInToDate": 160244
   },
   "today": {
-   "sold": 425,
-   "checkedIn": 336
+   "sold": 439,
+   "checkedIn": 360
   },
   "byEventName": {
    "General Admission": {
-    "sold": 183860,
-    "arrivedToDate": 183414,
-    "futureArrivals": 446,
-    "checkedIn": 156236,
-    "checkedInToDate": 156236
+    "sold": 183877,
+    "arrivedToDate": 183428,
+    "futureArrivals": 449,
+    "checkedIn": 156260,
+    "checkedInToDate": 156260
    },
    "Walk-Up": {
     "sold": 4314,
@@ -670,11 +670,11 @@
     "checkedIn": 638
    },
    "2026-12-27": {
-    "sold": 425,
-    "checkedIn": 336
+    "sold": 439,
+    "checkedIn": 360
    },
    "2026-12-28": {
-    "sold": 171,
+    "sold": 174,
     "checkedIn": 0
    },
    "2026-12-29": {
@@ -693,10 +693,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 169168,
-  "todaySold": 413,
-  "ytdSoldIncludingToday": 169581,
-  "outstandingFutureSold": 6099,
-  "todayFutureSlotsSold": 181,
+  "todaySold": 427,
+  "ytdSoldIncludingToday": 169595,
+  "outstandingFutureSold": 6052,
+  "todayFutureSlotsSold": 129,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
