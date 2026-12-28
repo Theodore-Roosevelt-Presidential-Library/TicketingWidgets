@@ -6,6 +6,12 @@
   "hoursRefreshHours": 1,
   "closureConflictPolicy": "acme",
   "ticketsUrl": "https://www.trlibrary.com/tickets",
+  "_checkout_note": "Date links into ACME's checkout. Widgets link each open time slot, day and calendar date to url?eventId=<eventId>&date=<slot start>, which opens the order page with that day and entry time already selected. eventId is the General Admission event template (the same id as the Purchase Your Tickets button on trlibrary.com/tickets). Set enabled to false to send every link to ticketsUrl again. A container can opt out with data-no-deep-links.",
+  "checkout": {
+    "enabled": true,
+    "url": "https://access.trlibrary.com/orders/613/tickets",
+    "eventId": "699756534428678a27bde26f"
+  },
   "daysAhead": 7,
   "futureDaysAhead": 365,
   "lookbackDays": 15,

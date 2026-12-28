@@ -16,6 +16,12 @@
  *   data-url="...availability.json"   override data source
  *   data-tickets-url="..."            override Buy Tickets link
  *   data-hide-cta                     hide the Buy Tickets button (alert, timeslots, planner)
+ *   data-no-deep-links                keep every link on the tickets page
+ *
+ * Date links: open time slots, days and calendar dates link straight into
+ * checkout with that day and entry time already selected (availability.json
+ * "checkout" + each slot's "iso"). Sold-out, past and closed dates, and any
+ * container with data-tickets-url or data-no-deep-links, use the tickets page.
  *
  * Styling matches the TRPL Brand Identity System as implemented on trlibrary.com:
  *   Headlines: Dharma Gothic E (all caps, Night Sky) · Body: Clearface ·
@@ -37,6 +43,7 @@
   var DEFAULT_DATA_URL = BASE + "data/availability.json";
   var ANALYTICS_URL = BASE + "data/analytics.json";
   var CLOSURES_URL = BASE + "data/closures.json";
+  var FUTURE_URL = BASE + "data/future.json";
   var REFRESH_MS = 5 * 60 * 1000;
   var STALE_MIN = 90;
   var FORECAST_CAVEAT_DAYS = 45;
@@ -80,6 +87,15 @@
     "letter-spacing:.03em;color:var(--_night)}",
     ".trpl-tw-slot span{display:block;font-family:var(--_caption);font-size:.7em;",
     "letter-spacing:.05em;text-transform:uppercase;margin-top:.25em}",
+    ".trpl-tw-slot a{display:block;color:inherit;text-decoration:none;border-radius:3px;",
+    "margin:-.6em -.35em -.5em;padding:.6em .35em .5em}",
+    ".trpl-tw-slot a:hover{background:rgba(143,200,149,.22)}",
+    ".trpl-tw a:focus-visible{outline:2px solid var(--_night);outline-offset:2px}",
+    ".trpl-tw-day>a{display:flex;align-items:center;gap:.9em;flex:1;color:inherit;text-decoration:none;",
+    "margin:-.55em -.95em;padding:.55em .95em;border-radius:3px}",
+    ".trpl-tw-day>a:hover{background:rgba(143,200,149,.16)}",
+    ".trpl-tw-cal-grid a.dd{display:block;cursor:pointer}",
+    ".trpl-tw-cal-grid a.dd:hover{outline:2px solid var(--_night);outline-offset:1px}",
     ".trpl-tw-slot[data-s=available]{border-color:var(--_forest)}",
     ".trpl-tw-slot[data-s=available] span{color:var(--_forest)}",
     ".trpl-tw-slot[data-s=limited]{border-color:var(--_warn)}",
@@ -213,16 +229,47 @@
 
   /* ------------------------------------------------ shared pieces */
 
-  function slotGridHtml(day) {
+  /* ---------------- checkout links
+     ACME's order page opens on a chosen day and entry time when given
+     ?eventId=<GA template>&date=<slot start, ISO with offset>. Everything here
+     returns null when a link cannot be built, and callers fall back to the
+     tickets page. */
+  function checkoutHref(el, data, iso) {
+    var c = data && data.checkout;
+    if (!iso || !c || !c.url || !c.eventId) return null;
+    if (el && (el.hasAttribute("data-no-deep-links") || el.hasAttribute("data-tickets-url"))) return null;
+    return c.url + (c.url.indexOf("?") < 0 ? "?" : "&") +
+      "eventId=" + encodeURIComponent(c.eventId) + "&date=" + String(iso).replace(/\+/g, "%2B");
+  }
+
+  function slotBookable(s) {
+    return !!s && (s.status === "available" || s.status === "limited") &&
+      !!s.iso && Date.parse(s.iso) > Date.now();
+  }
+
+  /* First entry time on this day that can still be bought. */
+  function dayHref(el, data, day) {
+    if (!day || day.closed || !day.slots) return null;
+    for (var i = 0; i < day.slots.length; i++) {
+      if (slotBookable(day.slots[i])) return checkoutHref(el, data, day.slots[i].iso);
+    }
+    return null;
+  }
+
+  function slotGridHtml(day, el, data) {
     var html = "";
     if (day.firstAvailable && day.soldOutSlots > 0) {
       html += '<p class="trpl-tw-firstnote">First available entry: <strong>' +
         esc(day.firstAvailable) + " MT</strong></p>";
     }
     html += '<ul class="trpl-tw-grid">' + day.slots.map(function (s) {
-      return '<li class="trpl-tw-slot" data-s="' + esc(s.status) + '"><b>' + esc(s.label) + "</b><span>" +
+      var inner = "<b>" + esc(s.label) + "</b><span>" +
         esc(s.status === "limited" && s.remaining <= 25 ? s.remaining + " left" : slotWord(s.status)) +
-        "</span></li>";
+        "</span>";
+      var href = slotBookable(s) ? checkoutHref(el, data, s.iso) : null;
+      return '<li class="trpl-tw-slot" data-s="' + esc(s.status) + '">' +
+        (href ? '<a href="' + esc(href) + '" aria-label="Reserve ' + esc(s.label) + " on " +
+          esc(prettyDate(day.date)) + '">' + inner + "</a>" : inner) + "</li>";
     }).join("") + "</ul>";
     return html;
   }
@@ -282,7 +329,7 @@
         esc(next ? next.selloutRisk : "none") + '">' +
         "<p><strong>" + esc(head) + "</strong>" + esc(body) + "</p>" +
         (el.hasAttribute("data-hide-cta") ? "" :
-          '<a class="trpl-tw-btn" href="' + esc(ticketsUrl) + '">' +
+          '<a class="trpl-tw-btn" href="' + esc(dayHref(el, data, next) || ticketsUrl) + '">' +
           (next ? "Reserve for " + esc(next.dayLabel) : "See All Dates") + "</a>") +
         "</div></div>";
       return;
@@ -309,7 +356,8 @@
     if (stale) body += " (Availability shown may be out of date.)";
 
     var cta = el.hasAttribute("data-hide-cta") ? "" :
-      '<a class="trpl-tw-btn" href="' + esc(ticketsUrl) + '">' +
+      '<a class="trpl-tw-btn" href="' + esc(risk === "sold_out" || today.closed ? ticketsUrl :
+        (dayHref(el, data, today) || ticketsUrl)) + '">' +
       (risk === "sold_out" || today.closed ? "See All Dates" : "Buy Tickets") + "</a>";
     el.innerHTML =
       '<div class="trpl-tw"><div class="trpl-tw-alert" role="status" data-risk="' + esc(risk) + '">' +
@@ -328,10 +376,10 @@
         return '<button role="tab" aria-selected="' + (i === state.idx) + '" data-i="' + i + '">' +
           esc(d.dayLabel) + "</button>";
       }).join("");
-      var body = day.closed ? "<p>The Library is closed this day" + (day.closedReason ? " (" + esc(day.closedReason) + ")" : "") + ".</p>" : slotGridHtml(day);
+      var body = day.closed ? "<p>The Library is closed this day" + (day.closedReason ? " (" + esc(day.closedReason) + ")" : "") + ".</p>" : slotGridHtml(day, el, data);
       var mins = minutesSince(data.generatedAt);
       var cta = el.hasAttribute("data-hide-cta") ? "" :
-        '<div class="trpl-tw-cta"><a class="trpl-tw-btn" href="' + esc(ticketsUrl) + '">Reserve Tickets</a></div>';
+        '<div class="trpl-tw-cta"><a class="trpl-tw-btn" href="' + esc(dayHref(el, data, day) || ticketsUrl) + '">Reserve Tickets</a></div>';
       el.innerHTML =
         '<div class="trpl-tw trpl-tw-slots">' +
         "<h3>Timed-Entry Availability</h3>" +
@@ -355,10 +403,13 @@
         d.selloutRisk === "sold_out" ? "Sold out" :
         d.selloutRisk === "high" ? "Likely to sell out" :
         d.selloutRisk === "medium" ? "Filling up" : "Good availability";
-      return '<li class="trpl-tw-day" data-risk="' + esc(d.closed ? "closed" : d.status === "ended" ? "ended" : d.selloutRisk) + '">' +
-        '<span class="d">' + esc(d.dayLabel) + "</span>" +
+      var row = '<span class="d">' + esc(d.dayLabel) + "</span>" +
         '<span class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
-        '<span class="lbl">' + esc(lbl) + "</span></li>";
+        '<span class="lbl">' + esc(lbl) + "</span>";
+      var href = dayHref(el, data, d);
+      return '<li class="trpl-tw-day" data-risk="' + esc(d.closed ? "closed" : d.status === "ended" ? "ended" : d.selloutRisk) + '">' +
+        (href ? '<a href="' + esc(href) + '" aria-label="Reserve ' + esc(prettyDate(d.date)) + ": " + esc(lbl) + '">' + row + "</a>" : row) +
+        "</li>";
     }).join("");
     var cta = el.hasAttribute("data-hide-cta") ? "" :
       '<div class="trpl-tw-cta"><a class="trpl-tw-btn" href="' + esc(ticketsUrl) + '">Reserve Your Day</a></div>';
@@ -475,14 +526,15 @@
         }
         var riskLine = day.riskNote ? "<p><strong>" + esc(day.dayLabel === "Today" ? "Today" : prettyDate(dateIso)) +
           ":</strong> " + esc(day.riskNote) + "</p>" : "";
-        result.innerHTML = riskLine + slotGridHtml(day) +
-          '<div class="trpl-tw-cta"><a class="trpl-tw-btn" href="' + esc(ticketsUrl) + '">Reserve Tickets</a></div>' +
+        result.innerHTML = riskLine + slotGridHtml(day, el, data) +
+          '<div class="trpl-tw-cta"><a class="trpl-tw-btn" href="' + esc(dayHref(el, data, day) || ticketsUrl) + '">Reserve Tickets</a></div>' +
           '<p class="trpl-tw-meta">Live availability, Mountain Time.</p>';
       } else {
         result.innerHTML = '<p class="trpl-tw-meta">Looking at recent ' + esc(dowOf(dateIso)) + "s…</p>";
         Promise.all([
           getJson(el.getAttribute("data-analytics-url") || ANALYTICS_URL).catch(function () { return null; }),
-          getJson(CLOSURES_URL).catch(function () { return { dates: {} }; })
+          getJson(CLOSURES_URL).catch(function () { return { dates: {} }; }),
+          getJson(FUTURE_URL).catch(function () { return { days: {} }; })
         ]).then(function (r) {
           if (el.getAttribute("data-picked") !== dateIso) return;
           var reason = (r[1].dates || {})[dateIso];
@@ -491,7 +543,9 @@
               "<p>" + esc(reason.indexOf("Closed") === 0 ? reason : "The Library is closed for " + reason) +
               ". Try a nearby date.</p></div>";
           } else {
-            result.innerHTML = forecastHtml(dateIso, r[0], ticketsUrl);
+            var f = ((r[2] || {}).days || {})[dateIso];
+            result.innerHTML = forecastHtml(dateIso, r[0],
+              checkoutHref(el, data, f && f.firstIso) || ticketsUrl);
           }
         });
       }
@@ -525,14 +579,15 @@
       // Advance reservations for dates beyond the live window (through +1 year)
       Object.keys(future.days || {}).forEach(function (d) {
         var f = future.days[d];
-        days[d] = { pct: f.pct, soldOut: f.slotCount > 0 && f.soldOutSlots >= f.slotCount, kind: "future" };
+        days[d] = { pct: f.pct, soldOut: f.slotCount > 0 && f.soldOutSlots >= f.slotCount, kind: "future",
+          href: checkoutHref(el, data, f.firstIso) };
       });
       Object.keys(closures.dates || {}).forEach(function (d) {
         days[d] = { kind: "closed", reason: closures.dates[d] };
       });
       (data.days || []).forEach(function (d) {
         days[d.date] = d.closed ? { kind: "closed", reason: d.closedReason } :
-          { pct: d.pctSold, soldOut: d.selloutRisk === "sold_out", kind: "live" };
+          { pct: d.pctSold, soldOut: d.selloutRisk === "sold_out", kind: "live", href: dayHref(el, data, d) };
       });
 
       var today = data.today;
@@ -588,9 +643,12 @@
             } else if (!rec) title += " — no data";
             if (iso === today) cls += " today";
             var bg = ghostStyle ? null : color(rec);
-            cells.push('<span class="' + cls + '"' +
+            var link = rec && rec.href && iso >= today ? rec.href : null;
+            if (link) title += " \u00b7 select to reserve";
+            cells.push((link ? '<a href="' + esc(link) + '" aria-label="' + esc(title) + '"' : "<span") +
+              ' class="' + cls + '"' +
               (bg ? ' style="background:' + bg + '"' : ghostStyle ? ' style="' + ghostStyle + '"' : "") +
-              ' title="' + esc(title) + '"></span>');
+              ' title="' + esc(title) + '">' + (link ? "</a>" : "</span>"));
           }
           months += '<div class="trpl-tw-cal-month"><h4>' + MONTHS[m] + " " + year +
             '</h4><div class="trpl-tw-cal-grid">' + cells.join("") + "</div></div>";
