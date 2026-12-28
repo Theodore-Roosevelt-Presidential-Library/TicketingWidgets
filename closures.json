@@ -1,11 +1,15 @@
 {
-  "_readme": "Hand-maintained until scraped from trlibrary.com/visit/hours JSON-LD. Shapes mirror schema.org so the scraper can replace this file without downstream changes. Update holidays each year and weeklyClosures when the season calendar is set.",
+  "_readme": "Hand-maintained backstop for operating days. The pipeline reads the weekly pattern from the hours page's schema.org JSON-LD (see scripts/site_hours.py) and uses this file for what the page does not publish. holidays = one-off closed dates. openDates = one-off open dates that override the weekly pattern (e.g. an extra Monday in a holiday week). weeklyClosures = fallback weekly pattern, used only for dates the hours page does not cover or if the page has never been read. If the hours page starts publishing specialOpeningHoursSpecification, holidays and openDates are read from it too and this file only needs dates the page lacks. Whatever this file or the page says, a date ACME has on sale is shown as open and logged as a mismatch (config closureConflictPolicy).",
   "source": "manual",
   "sourceUrl": "https://www.trlibrary.com/visit/hours",
   "timezone": "America/Denver",
   "holidays": [
     { "date": "2026-11-26", "name": "Thanksgiving" },
     { "date": "2026-12-25", "name": "Christmas" }
+  ],
+  "openDates": [
+    { "date": "2026-12-28", "name": "Holiday week" },
+    { "date": "2026-12-29", "name": "Holiday week" }
   ],
   "weeklyClosures": [
     { "label": "Spring hours", "daysClosed": ["Monday"], "validFrom": "2026-03-02", "validThrough": "2026-05-31" },

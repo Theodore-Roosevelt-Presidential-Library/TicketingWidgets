@@ -32,6 +32,8 @@
     .slotmap b { flex:1; height:.9em; border-radius:2px; background:#8FC895; }
     .slotmap b.x { background:var(--accent); }
     .note { font-size:.8rem; color:#666; margin-top:.4em; }
+    .flag { border-left:4px solid var(--warn); background:rgba(231,128,93,.12); padding:.6em .9em; margin:.8em 0; font-size:.9rem; }
+    .flag ul { margin:.3em 0 0 1.2em; padding:0; }
     .stack { display:flex; height:1.05em; border-radius:3px; overflow:hidden;
              background:rgba(0,0,0,.06); min-width:7em; }
     .stack i { display:block; height:100%; }
@@ -94,6 +96,7 @@
 <main>
   <h1>Sell-Out Monitor <span class="meta">— internal, updates every 15 min</span></h1>
   <p class="meta" id="stamp">Loading…</p>
+  <div id="hoursflag"></div>
 
   <div class="cards" id="stats"></div>
   <div id="breakdown"></div>
@@ -124,6 +127,28 @@
   <script src="widgets/trpl-tickets.js" defer></script>
 
 <script>
+/* Hours check: dates the published schedule calls closed while ACME has them
+   on sale, and whether the hours page is still being read. */
+(async function () {
+  const el = document.getElementById("hoursflag");
+  try {
+    const c = await fetch("data/closures.json?t=" + Math.floor(Date.now() / 60000)).then(r => r.json());
+    const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+    const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+    let html = "";
+    const conflicts = c.conflicts || [];
+    if (conflicts.length) {
+      html += '<div class="flag"><strong>Hours mismatch.</strong> The hours page or closures.json says closed, but ACME has tickets on sale. Fix whichever is wrong.<ul>' +
+        conflicts.map(x => `<li>${fmt(x.date)}: schedule says “${esc(x.scheduleSays)}”; ACME has ${x.slots} time slots, ${x.sold} sold. Widgets show the day as ${esc(x.shownAs)}.</li>`).join("") + "</ul></div>";
+    }
+    const src = c.hoursSource || {};
+    if (src.weekly === "manual" || src.lastError) {
+      html += `<div class="flag"><strong>Hours page not read.</strong> Weekly hours are coming from ${src.weekly === "manual" ? "closures.json" : "the last good copy" + (src.fetchedAt ? " (" + esc(src.fetchedAt.slice(0, 10)) + ")" : "")}. ${esc(src.lastError || "")}</div>`;
+    }
+    el.innerHTML = html;
+  } catch (e) { /* older data without these fields: show nothing */ }
+})();
+
 (async function () {
   const bust = "?t=" + Math.floor(Date.now() / 60000);
   const [avail, analytics, stats, origin] = await Promise.all([

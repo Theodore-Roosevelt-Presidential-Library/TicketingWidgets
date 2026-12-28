@@ -1,5 +1,10 @@
 {
   "timezone": "America/Denver",
+  "_hours_note": "Operating days. hoursFromSite: read the weekly pattern from the hours page's schema.org JSON-LD (falls back to the last good read in data/site-hours.json, then to closures.json). hoursUrl defaults to sourceUrl in closures.json. hoursDescriptionMatch picks the museum's entries out of the page's list, which also carries retail store and restaurant hours. hoursRefreshHours gates how often the page is fetched inside the 15-minute pipeline; set ACME_FORCE_HOURS=1 to refresh immediately. closureConflictPolicy: what to show when the schedule says closed but ACME has the date on sale. 'acme' shows the day as open; 'closure' keeps it closed. Either way the mismatch is listed in data/closures.json and on the monitor.",
+  "hoursFromSite": true,
+  "hoursDescriptionMatch": "museum",
+  "hoursRefreshHours": 1,
+  "closureConflictPolicy": "acme",
   "ticketsUrl": "https://www.trlibrary.com/tickets",
   "daysAhead": 7,
   "futureDaysAhead": 365,

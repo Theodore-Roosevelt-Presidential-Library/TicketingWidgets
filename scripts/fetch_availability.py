@@ -94,6 +94,8 @@ from datetime import datetime, timedelta, date
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import site_hours
+
 ROOT = Path(__file__).resolve().parent.parent
 
 # Load .env for local testing (gitignored). Real env vars take precedence.
@@ -1098,21 +1100,123 @@ def update_history(history, availability, now):
 # ---------------------------------------------------------------- closures
 
 CLOSURES_PATH = ROOT / "closures.json"
+SITE_HOURS_PATH = DATA_DIR / "site-hours.json"  # last good read of the hours page
 DOW_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 
 def closure_reason(d, closures):
-    """Return a human-readable closure reason for date d, or None if open."""
+    """Return a human-readable closure reason for date d, or None if open.
+
+    Order of precedence, first match wins:
+      1. openDates      one-off days that are open whatever the weekly pattern says
+      2. holidays       one-off closed days
+      3. siteWeeklyClosures   weekly pattern read from the hours page, for the
+                              date ranges the site publishes
+      4. weeklyClosures hand-maintained pattern, only for dates the site
+                        does not cover (or when the site has never been read)
+    """
     d_iso = d.isoformat()
+    for o in closures.get("openDates", []):
+        if o.get("date") == d_iso:
+            return None
     for h in closures.get("holidays", []):
         if h.get("date") == d_iso:
             return h.get("name", "Holiday")
     dow = DOW_NAMES[d.weekday()]
+
+    def in_range(w):
+        return w.get("validFrom", "") <= d_iso <= w.get("validThrough", "")
+
+    def reason(w):
+        label = (w.get("label") or "seasonal hours").split(" (")[0]
+        return f"Closed {dow}s ({label})"
+
+    site = [w for w in closures.get("siteWeeklyClosures", []) if in_range(w)]
+    if site:
+        # A day is closed only if every site season covering it closes it.
+        if all(dow in w.get("daysClosed", []) for w in site):
+            return reason(site[0])
+        return None
     for w in closures.get("weeklyClosures", []):
-        if w.get("validFrom", "") <= d_iso <= w.get("validThrough", "") and dow in w.get("daysClosed", []):
-            label = (w.get("label") or "seasonal hours").split(" (")[0]
-            return f"Closed {dow}s ({label})"
+        if in_range(w) and dow in w.get("daysClosed", []):
+            return reason(w)
     return None
+
+
+def load_closures(config, now):
+    """Merge the hours page's structured data with the hand-maintained file.
+
+    The hours page is read at most every `hoursRefreshHours` (default 1) and
+    the last good read is kept in data/site-hours.json, so a failed fetch or a
+    page that loses its markup never blanks the schedule. Returns
+    (closures, source) where source describes where the weekly pattern came
+    from: "site", "site-cache" or "manual".
+    """
+    manual = load_json(CLOSURES_PATH, {})
+    closures = dict(manual)
+    if MOCK or config.get("hoursFromSite", True) is False:
+        return closures, {"weekly": "manual"}
+
+    url = config.get("hoursUrl") or manual.get("sourceUrl") or "https://www.trlibrary.com/visit/hours"
+    match = config.get("hoursDescriptionMatch", "museum")
+    cache = load_json(SITE_HOURS_PATH, {})
+    refresh_h = config.get("hoursRefreshHours", 1)
+    due = True
+    try:
+        checked = datetime.fromisoformat(cache["checkedAt"])
+        due = (now - checked) >= timedelta(hours=refresh_h)
+    except (KeyError, ValueError, TypeError):
+        pass
+    if os.environ.get("ACME_FORCE_HOURS") == "1" or cache.get("sourceUrl") != url:
+        due = True
+
+    weekly_source = "site-cache"
+    if due:
+        fresh = site_hours.fetch_site_hours(url, match)
+        cache = dict(cache, checkedAt=now.isoformat(), sourceUrl=url)
+        if fresh:
+            cache.update(fetchedAt=now.isoformat(), hours=fresh, lastError=None)
+            weekly_source = "site"
+        else:
+            cache["lastError"] = "fetch or parse failed; keeping last good read"
+        SITE_HOURS_PATH.write_text(json.dumps(cache, indent=1))
+
+    hours = cache.get("hours")
+    if not hours:
+        print("WARNING: no hours read from the site yet; using closures.json only.", file=sys.stderr)
+        return closures, {"weekly": "manual", "sourceUrl": url, "lastError": cache.get("lastError")}
+
+    try:
+        age = now - datetime.fromisoformat(cache["fetchedAt"])
+        if age > timedelta(days=3):
+            print(f"::warning::Hours page has not been read successfully for {age.days} days; "
+                  "weekly hours are from the last good copy.", file=sys.stderr)
+    except (KeyError, ValueError, TypeError):
+        pass
+
+    closures["siteWeeklyClosures"] = hours.get("weeklyClosures", [])
+    # One-off dates: the file and the site are combined. The file is listed
+    # first, so for a date both name, the file's wording is the one shown.
+    closures["holidays"] = list(manual.get("holidays", [])) + list(hours.get("holidays", []))
+    closures["openDates"] = list(manual.get("openDates", [])) + list(hours.get("openDates", []))
+    print(f"Hours from {weekly_source}: {len(closures['siteWeeklyClosures'])} seasons, "
+          f"{len(hours.get('holidays', []))} site holidays, {len(hours.get('openDates', []))} site open dates.")
+    return closures, {"weekly": weekly_source, "sourceUrl": url,
+                      "fetchedAt": cache.get("fetchedAt"), "lastError": cache.get("lastError")}
+
+
+def acme_open_dates(slot_data, today_iso):
+    """Dates from today on that ACME has on sale: {date: {"slots", "capacity", "sold"}}."""
+    out = {}
+    for (d_iso, _t), rec in slot_data.items():
+        cap = max(0, rec.get("capacity", 0))
+        if d_iso < today_iso or cap <= 0:
+            continue
+        o = out.setdefault(d_iso, {"slots": 0, "capacity": 0, "sold": 0})
+        o["slots"] += 1
+        o["capacity"] += cap
+        o["sold"] += cap - max(0, min(rec.get("available", 0), cap))
+    return out
 
 # ---------------------------------------------------------------- lead curves
 
@@ -1418,10 +1522,16 @@ def build_availability(slot_data, config, tz, history, analytics, closures=None)
         reason = closure_reason(d, closures or {})
 
         if day_slots and reason:
-            print(f"WARNING: {d_iso} is marked closed ({reason}) but ACME has "
-                  f"{len(day_slots)} sellable slots — closure wins for display. "
-                  "Check closures.json vs ACME.", file=sys.stderr)
-            day_slots = None
+            on_sale = any(rec.get("capacity", 0) > 0 for rec in day_slots.values())
+            if on_sale and config.get("closureConflictPolicy", "acme") == "acme":
+                # ACME is what a visitor can actually buy: show the day as open.
+                # main() records the mismatch in data/closures.json.
+                reason = None
+            else:
+                print(f"WARNING: {d_iso} is marked closed ({reason}) but ACME has "
+                      f"{len(day_slots)} slots — closure wins for display. "
+                      "Check the hours page and closures.json vs ACME.", file=sys.stderr)
+                day_slots = None
 
         if not day_slots:
             days_out.append({
@@ -1609,7 +1719,7 @@ def main():
         if not any(d >= today_iso for d, _ in slot_data):
             raise RuntimeError("Report returned no current/future slot data — refusing to publish.")
 
-    closures = load_json(CLOSURES_PATH, {})
+    closures, hours_source = load_closures(config, now)
     history = load_history()
     leads = load_json(LEADS_PATH, {})
 
@@ -1629,20 +1739,38 @@ def main():
 
     # Advance reservations beyond the widget window -> compact future.json
     window_end = (now.date() + timedelta(days=days_ahead)).isoformat()
-    closed_dates = {}
+    # Cross-check the schedule against ACME. A date the schedule calls closed
+    # but ACME has on sale is a mismatch somebody needs to look at; by default
+    # ACME wins for display, because that is what a visitor can actually buy.
+    acme_wins = config.get("closureConflictPolicy", "acme") == "acme"
+    on_sale = acme_open_dates(slot_data, today_iso)
+    closed_dates, conflicts = {}, []
     for i in range(366):
         d = now.date() + timedelta(days=i)
         r = closure_reason(d, closures)
-        if r:
-            closed_dates[d.isoformat()] = r
+        if not r:
+            continue
+        d_iso = d.isoformat()
+        if d_iso in on_sale:
+            conflicts.append(dict(on_sale[d_iso], date=d_iso, scheduleSays=r,
+                                  shownAs="open" if acme_wins else "closed"))
+            if acme_wins:
+                continue
+        closed_dates[d_iso] = r
+    for c in conflicts:
+        print(f"::warning::{c['date']} is closed in the schedule ({c['scheduleSays']}) but ACME has "
+              f"{c['slots']} slots on sale ({c['sold']} sold). Shown as {c['shownAs']}. "
+              "Fix the hours page, closures.json or ACME so they agree.", file=sys.stderr)
     (DATA_DIR / "closures.json").write_text(json.dumps(
-        {"generatedAt": now.isoformat(), "timezone": str(tz), "dates": closed_dates}, indent=1))
-    print(f"closures.json: {len(closed_dates)} closed dates in the next year.")
+        {"generatedAt": now.isoformat(), "timezone": str(tz), "hoursSource": hours_source,
+         "dates": closed_dates, "conflicts": conflicts}, indent=1))
+    print(f"closures.json: {len(closed_dates)} closed dates in the next year, "
+          f"{len(conflicts)} schedule/ACME mismatches.")
 
     future_days = {}
     for (d_iso, t), rec in slot_data.items():
         if d_iso in closed_dates:
-            continue  # closure wins; conflicts warned in build_availability
+            continue  # closed (and, if ACME disagrees, the policy says closure wins)
         if d_iso > window_end:
             f = future_days.setdefault(d_iso, {"capacity": 0, "sold": 0, "soldOutSlots": 0, "slotCount": 0})
             cap = max(0, rec["capacity"])
