@@ -1470,6 +1470,18 @@ def compute_month_outlook(records, availability, tz):
 
 # ------------------------------------------------------------- availability
 
+def checkout_config(config):
+    """Where a date/time link into ACME's checkout points, or None if switched off.
+
+    {"url", "eventId"}: widgets build  url?eventId=<id>&date=<slot iso>  which
+    opens the order page with that day and entry time already chosen.
+    """
+    c = config.get("checkout") or {}
+    if not c.get("enabled", True) or not c.get("url") or not c.get("eventId"):
+        return None
+    return {"url": c["url"], "eventId": c["eventId"]}
+
+
 def booking_horizon(slot_data, today_iso):
     """How far ahead tickets can currently be bought.
 
@@ -1546,7 +1558,7 @@ def build_availability(slot_data, config, tz, history, analytics, closures=None)
 
         slots = []
         total_cap = total_sold = sold_out_count = 0
-        first_available = None
+        first_available = first_available_iso = None
         for t in sorted(day_slots):
             rec = day_slots[t]
             cap = max(0, rec["capacity"])
@@ -1566,13 +1578,20 @@ def build_availability(slot_data, config, tz, history, analytics, closures=None)
                 status = "available"
             if status == "sold_out":
                 sold_out_count += 1
+            # Checkout sells a slot until it starts; "past" above is about entry.
+            bookable = status in ("available", "limited") and slot_dt > now
             if status in ("available", "limited") and first_available is None:
                 first_available = slot_label(t)
+            if bookable and first_available_iso is None:
+                first_available_iso = slot_dt.isoformat()
             total_cap += cap
             total_sold += sold
             slots.append({
                 "time": t, "label": slot_label(t), "capacity": cap,
                 "sold": sold, "remaining": remaining, "status": status,
+                # Start time with its Mountain offset: the value ACME's checkout
+                # takes in ?date= to open on this exact slot.
+                "iso": slot_dt.isoformat(),
             })
 
         pct = round(100 * total_sold / total_cap) if total_cap else 0
@@ -1593,6 +1612,7 @@ def build_availability(slot_data, config, tz, history, analytics, closures=None)
             "date": d_iso, "dayLabel": day_label, "closed": False,
             "totalCapacity": total_cap, "totalSold": total_sold, "pctSold": pct,
             "soldOutSlots": sold_out_count, "firstAvailable": first_available,
+            "firstAvailableIso": first_available_iso,
             "status": status, "selloutRisk": risk, "riskNote": note, "riskReason": reason,
             "slots": slots,
         })
@@ -1602,6 +1622,8 @@ def build_availability(slot_data, config, tz, history, analytics, closures=None)
         "timezone": str(tz),
         "today": now.date().isoformat(),
         "ticketsUrl": config.get("ticketsUrl", "https://www.trlibrary.com/tickets"),
+        "checkout": checkout_config(config),
+        "structuredData": config.get("structuredData") or {},
         # Stamped so sample data can never be mistaken for real downstream.
         "mock": True if MOCK else None,
         "bookingHorizon": booking_horizon(slot_data, now.date().isoformat()),
@@ -1775,6 +1797,8 @@ def main():
             f = future_days.setdefault(d_iso, {"capacity": 0, "sold": 0, "soldOutSlots": 0, "slotCount": 0})
             cap = max(0, rec["capacity"])
             remaining = max(0, min(rec["available"], cap))
+            if remaining > 0 and t < f.get("_first", "99:99"):
+                f["_first"] = t
             f["capacity"] += cap
             f["sold"] += cap - remaining
             f["slotCount"] += 1
@@ -1782,6 +1806,9 @@ def main():
                 f["soldOutSlots"] += 1
     for d_iso, f in future_days.items():
         f["pct"] = round(100 * f["sold"] / f["capacity"]) if f["capacity"] else 0
+        first = f.pop("_first", None)
+        if first:  # earliest slot with seats left, for the widgets' checkout links
+            f["firstIso"] = datetime.fromisoformat(f"{d_iso}T{first}").replace(tzinfo=tz).isoformat()
     (DATA_DIR / "future.json").write_text(json.dumps(
         {"generatedAt": now.isoformat(), "days": dict(sorted(future_days.items()))}, indent=1))
     print(f"future.json: {len(future_days)} days of advance sales beyond the widget window.")
