@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T14:48:46.269820-07:00",
+  "generatedAt": "2026-12-28T15:08:08.542192-07:00",
   "timezone": "America/Denver",
   "today": "2026-12-28",
   "ticketsUrl": "https://www.trlibrary.com/tickets",
@@ -29,12 +29,12 @@
       "totalSold": 322,
       "pctSold": 23,
       "soldOutSlots": 0,
-      "firstAvailable": "2:00 PM",
+      "firstAvailable": null,
       "firstAvailableIso": null,
-      "status": "available",
-      "selloutRisk": "low",
-      "riskNote": "Good availability today.",
-      "riskReason": "Good availability today",
+      "status": "ended",
+      "selloutRisk": "none",
+      "riskNote": "Today's entries have ended.",
+      "riskReason": "Today's entries have ended",
       "slots": [
         {
           "time": "09:00",
@@ -132,7 +132,7 @@
           "capacity": 125,
           "sold": 17,
           "remaining": 108,
-          "status": "available",
+          "status": "past",
           "iso": "2026-12-28T14:00:00-07:00"
         }
       ]
@@ -142,7 +142,7 @@
       "dayLabel": "Tomorrow",
       "closed": false,
       "totalCapacity": 1375,
-      "totalSold": 162,
+      "totalSold": 165,
       "pctSold": 12,
       "soldOutSlots": 0,
       "firstAvailable": "9:00 AM",
@@ -192,8 +192,8 @@
           "time": "11:00",
           "label": "11:00 AM",
           "capacity": 125,
-          "sold": 9,
-          "remaining": 116,
+          "sold": 12,
+          "remaining": 113,
           "status": "available",
           "iso": "2026-12-29T11:00:00-07:00"
         },
