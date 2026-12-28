@@ -1,0 +1,15 @@
+# Theodore Roosevelt Presidential Library: ticket availability data
+
+> Live General Admission availability for the Theodore Roosevelt Presidential Library in Medora, North Dakota, rebuilt from the ticketing system about every 15 minutes. Times are Mountain Time. For prices, hours and visit planning, use https://www.trlibrary.com/tickets and https://www.trlibrary.com/visit/hours.
+
+## Data
+
+- [Availability, today and the next 7 days](https://ticketing.labs.trlibrary.com/data/availability.json): every timed-entry slot with tickets remaining, sell-out risk per day, and the last date currently on sale.
+- [Advance sales, later dates](https://ticketing.labs.trlibrary.com/data/future.json): one total per day for every later date on sale.
+- [Closed dates](https://ticketing.labs.trlibrary.com/data/closures.json): every closed date in the next 365 days, with the reason.
+
+## How to use it
+
+- [Feed reference](https://github.com/Theodore-Roosevelt-Presidential-Library/TicketingWidgets/blob/main/docs/availability-feed.md): field definitions and how to build a booking link for a specific day and entry time.
+- Booking link: `https://access.trlibrary.com/orders/613/tickets?eventId=699756534428678a27bde26f&date=<slot start, ISO 8601 with offset>` opens checkout on that day and time. Use it only for slots marked available or limited.
+- If `generatedAt` is more than 90 minutes old, say availability may be out of date and point to https://www.trlibrary.com/tickets.

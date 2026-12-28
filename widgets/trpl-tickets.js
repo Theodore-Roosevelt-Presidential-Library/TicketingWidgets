@@ -17,6 +17,13 @@
  *   data-tickets-url="..."            override Buy Tickets link
  *   data-hide-cta                     hide the Buy Tickets button (alert, timeslots, planner)
  *   data-no-deep-links                keep every link on the tickets page
+ *   data-no-structured-data           (on any container) do not add JSON-LD to the page
+ *
+ * Structured data: on any page with a widget, one <script type="application/ld+json">
+ * is added describing how to reserve (ReserveAction with the checkout link
+ * template) and each open day's availability (Offer: in stock / limited / sold
+ * out, tickets left, link). It attaches to the site's existing Museum entity by
+ * @id, so search engines and AI assistants read it as part of the same record.
  *
  * Date links: open time slots, days and calendar dates link straight into
  * checkout with that day and entry time already selected (availability.json
@@ -254,6 +261,78 @@
       if (slotBookable(day.slots[i])) return checkoutHref(el, data, day.slots[i].iso);
     }
     return null;
+  }
+
+  /* ---------------- structured data (schema.org JSON-LD) for the host page */
+  function structuredData(data) {
+    var c = data && data.checkout, sd = (data && data.structuredData) || {};
+    if (!c || !c.url || !c.eventId || sd.enabled === false) return null;
+    var S = "https://schema.org/";
+    var template = c.url + (c.url.indexOf("?") < 0 ? "?" : "&") +
+      "eventId=" + encodeURIComponent(c.eventId) + "&date={startTime}";
+    var offers = [];
+    (data.days || []).forEach(function (d) {
+      if (d.closed || !d.slots || !d.slots.length || d.status === "ended") return;
+      var open = d.slots.filter(slotBookable);
+      var left = 0;
+      open.forEach(function (s) { left += s.remaining || 0; });
+      var soldOut = !open.length || d.selloutRisk === "sold_out";
+      var o = {
+        "@type": "Offer",
+        "name": "General Admission, timed entry: " + prettyDate(d.date),
+        "category": "General Admission",
+        "availability": S + (soldOut ? "SoldOut" :
+          (d.selloutRisk === "high" || d.status === "limited" || d.status === "selling_fast") ? "LimitedAvailability" : "InStock"),
+        "availabilityStarts": d.slots[0].iso,
+        "availabilityEnds": d.slots[d.slots.length - 1].iso,
+        "inventoryLevel": { "@type": "QuantitativeValue", "value": left, "unitText": "tickets" },
+        "url": (open.length && checkoutHref(null, data, open[0].iso)) || data.ticketsUrl
+      };
+      if (!o.availabilityStarts) return;
+      offers.push(o);
+    });
+    var node = {
+      "@context": "https://schema.org",
+      "@id": sd.entityId || "https://www.trlibrary.com/#organization",
+      "@type": ["Museum", "Library", "TouristAttraction"],
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "Reserve timed-entry tickets",
+        "description": "Replace {startTime} with an entry time in ISO 8601 with the Mountain Time offset, " +
+          "for example 2027-01-02T10:00:00-07:00. Entry times and live availability: " +
+          (sd.feedUrl || DEFAULT_DATA_URL),
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": template,
+          "inLanguage": "en-US",
+          "actionPlatform": [S + "DesktopWebPlatform", S + "MobileWebPlatform"]
+        },
+        "result": { "@type": "Reservation", "name": "General Admission, timed entry" }
+      }
+    };
+    if (offers.length) node.makesOffer = offers;
+    if (data.bookingHorizon && data.bookingHorizon.label) {
+      node.potentialAction.description += ". Tickets are currently on sale through " +
+        data.bookingHorizon.label + ".";
+    }
+    return node;
+  }
+
+  function injectStructuredData(data) {
+    try {
+      if (document.querySelector("[data-trpl-widget][data-no-structured-data]")) return;
+      var node = structuredData(data);
+      var tag = document.getElementById("trpl-tw-jsonld");
+      if (!node) { if (tag) tag.parentNode.removeChild(tag); return; }
+      if (!tag) {
+        tag = document.createElement("script");
+        tag.type = "application/ld+json";
+        tag.id = "trpl-tw-jsonld";
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute("data-generated", String(data.generatedAt));
+      tag.textContent = JSON.stringify(node).replace(/</g, "\\u003c");
+    } catch (e) { /* never break the host page */ }
   }
 
   function slotGridHtml(day, el, data) {
@@ -719,6 +798,7 @@
             "https://www.trlibrary.com/tickets";
           render(el, data, ticketsUrl);
           el.setAttribute("data-rendered", String(data.generatedAt));
+          if (url === DEFAULT_DATA_URL) injectStructuredData(data);
         }).catch(function (err) {
           /* Fail quietly: never break the host page. */
           if (window.console) console.warn("TRPL widget (" + kind + "):", err);

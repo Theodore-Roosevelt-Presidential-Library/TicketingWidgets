@@ -1623,6 +1623,7 @@ def build_availability(slot_data, config, tz, history, analytics, closures=None)
         "today": now.date().isoformat(),
         "ticketsUrl": config.get("ticketsUrl", "https://www.trlibrary.com/tickets"),
         "checkout": checkout_config(config),
+        "structuredData": config.get("structuredData") or {},
         # Stamped so sample data can never be mistaken for real downstream.
         "mock": True if MOCK else None,
         "bookingHorizon": booking_horizon(slot_data, now.date().isoformat()),
