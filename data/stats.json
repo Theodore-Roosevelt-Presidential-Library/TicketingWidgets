@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T09:20:05.414247-07:00",
+ "generatedAt": "2026-12-28T09:34:15.234655-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-28T09:20:05.414247-07:00",
+ "salesGeneratedAt": "2026-12-28T09:34:15.234655-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 191461,
-   "arrivedToDate": 191116,
-   "futureArrivals": 345,
-   "checkedIn": 160332,
-   "checkedInToDate": 160332
+   "sold": 191468,
+   "arrivedToDate": 191120,
+   "futureArrivals": 348,
+   "checkedIn": 160343,
+   "checkedInToDate": 160343
   },
   "today": {
-   "sold": 242,
-   "checkedIn": 41
+   "sold": 246,
+   "checkedIn": 52
   },
   "byEventName": {
    "General Admission": {
-    "sold": 184017,
-    "arrivedToDate": 183677,
-    "futureArrivals": 340,
-    "checkedIn": 156348,
-    "checkedInToDate": 156348
+    "sold": 184024,
+    "arrivedToDate": 183681,
+    "futureArrivals": 343,
+    "checkedIn": 156359,
+    "checkedInToDate": 156359
    },
    "Walk-Up": {
     "sold": 4314,
@@ -674,11 +674,11 @@
     "checkedIn": 407
    },
    "2026-12-28": {
-    "sold": 242,
-    "checkedIn": 41
+    "sold": 246,
+    "checkedIn": 52
    },
    "2026-12-29": {
-    "sold": 137,
+    "sold": 140,
     "checkedIn": 0
    },
    "2026-12-30": {
@@ -693,10 +693,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 169602,
-  "todaySold": 240,
-  "ytdSoldIncludingToday": 169842,
-  "outstandingFutureSold": 6138,
-  "todayFutureSlotsSold": 240,
+  "todaySold": 244,
+  "ytdSoldIncludingToday": 169846,
+  "outstandingFutureSold": 6145,
+  "todayFutureSlotsSold": 244,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
