@@ -1,12 +1,17 @@
 {
- "generatedAt": "2026-12-28T08:34:40.419097-07:00",
+ "generatedAt": "2026-12-28T08:48:31.936795-07:00",
  "timezone": "America/Denver",
+ "hoursSource": {
+  "weekly": "site",
+  "sourceUrl": "https://www.trlibrary.com/visit/hours",
+  "fetchedAt": "2026-12-28T08:48:31.936795-07:00",
+  "lastError": null
+ },
  "dates": {
   "2027-01-04": "Closed Mondays (Winter hours)",
   "2027-01-05": "Closed Tuesdays (Winter hours)",
   "2027-01-11": "Closed Mondays (Winter hours)",
   "2027-01-12": "Closed Tuesdays (Winter hours)",
-  "2027-01-18": "Closed Mondays (Winter hours)",
   "2027-01-19": "Closed Tuesdays (Winter hours)",
   "2027-01-25": "Closed Mondays (Winter hours)",
   "2027-01-26": "Closed Tuesdays (Winter hours)",
@@ -14,10 +19,49 @@
   "2027-02-02": "Closed Tuesdays (Winter hours)",
   "2027-02-08": "Closed Mondays (Winter hours)",
   "2027-02-09": "Closed Tuesdays (Winter hours)",
-  "2027-02-15": "Closed Mondays (Winter hours)",
   "2027-02-16": "Closed Tuesdays (Winter hours)",
   "2027-02-22": "Closed Mondays (Winter hours)",
   "2027-02-23": "Closed Tuesdays (Winter hours)",
-  "2027-03-01": "Closed Mondays (Winter hours)"
- }
+  "2027-03-01": "Closed Mondays (Winter hours)",
+  "2027-03-08": "Closed Mondays (Spring hours)",
+  "2027-03-15": "Closed Mondays (Spring hours)",
+  "2027-03-22": "Closed Mondays (Spring hours)",
+  "2027-03-29": "Closed Mondays (Spring hours)",
+  "2027-04-05": "Closed Mondays (Spring hours)",
+  "2027-04-12": "Closed Mondays (Spring hours)",
+  "2027-04-19": "Closed Mondays (Spring hours)",
+  "2027-04-26": "Closed Mondays (Spring hours)",
+  "2027-05-03": "Closed Mondays (Spring hours)",
+  "2027-05-10": "Closed Mondays (Spring hours)",
+  "2027-05-17": "Closed Mondays (Spring hours)",
+  "2027-09-27": "Closed Mondays (Fall hours)",
+  "2027-10-04": "Closed Mondays (Fall hours)",
+  "2027-10-11": "Closed Mondays (Fall hours)",
+  "2027-10-18": "Closed Mondays (Fall hours)",
+  "2027-10-25": "Closed Mondays (Fall hours)",
+  "2027-11-01": "Closed Mondays (Fall hours)",
+  "2027-11-08": "Closed Mondays (Fall hours)",
+  "2027-11-15": "Closed Mondays (Fall hours)",
+  "2027-11-22": "Closed Mondays (Fall hours)",
+  "2027-11-29": "Closed Mondays (Fall hours)",
+  "2027-12-06": "Closed Mondays (Fall hours)"
+ },
+ "conflicts": [
+  {
+   "slots": 11,
+   "capacity": 1375,
+   "sold": 0,
+   "date": "2027-01-18",
+   "scheduleSays": "Closed Mondays (Winter hours)",
+   "shownAs": "open"
+  },
+  {
+   "slots": 11,
+   "capacity": 1375,
+   "sold": 2,
+   "date": "2027-02-15",
+   "scheduleSays": "Closed Mondays (Winter hours)",
+   "shownAs": "open"
+  }
+ ]
 }
