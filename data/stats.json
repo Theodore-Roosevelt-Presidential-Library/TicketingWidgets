@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T09:48:15.836272-07:00",
+ "generatedAt": "2026-12-29T10:07:33.529221-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-29T09:48:15.836272-07:00",
+ "salesGeneratedAt": "2026-12-29T10:07:33.529221-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 191759,
-   "arrivedToDate": 191496,
-   "futureArrivals": 263,
-   "checkedIn": 160685,
-   "checkedInToDate": 160685
+   "sold": 191783,
+   "arrivedToDate": 191518,
+   "futureArrivals": 265,
+   "checkedIn": 160714,
+   "checkedInToDate": 160714
   },
   "today": {
-   "sold": 293,
-   "checkedIn": 84
+   "sold": 315,
+   "checkedIn": 113
   },
   "byEventName": {
    "General Admission": {
-    "sold": 184314,
-    "arrivedToDate": 184056,
-    "futureArrivals": 258,
-    "checkedIn": 156700,
-    "checkedInToDate": 156700
+    "sold": 184338,
+    "arrivedToDate": 184078,
+    "futureArrivals": 260,
+    "checkedIn": 156729,
+    "checkedInToDate": 156729
    },
    "Walk-Up": {
     "sold": 4315,
@@ -678,11 +678,11 @@
     "checkedIn": 310
    },
    "2026-12-29": {
-    "sold": 293,
-    "checkedIn": 84
+    "sold": 315,
+    "checkedIn": 113
    },
    "2026-12-30": {
-    "sold": 170,
+    "sold": 172,
     "checkedIn": 0
    },
    "2026-12-31": {
@@ -693,10 +693,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 169924,
-  "todaySold": 287,
-  "ytdSoldIncludingToday": 170211,
-  "outstandingFutureSold": 6164,
-  "todayFutureSlotsSold": 287,
+  "todaySold": 307,
+  "ytdSoldIncludingToday": 170231,
+  "outstandingFutureSold": 6145,
+  "todayFutureSlotsSold": 264,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
