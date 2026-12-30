@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T13:48:24.833696-07:00",
+ "generatedAt": "2026-12-30T14:07:28.365427-07:00",
  "year": "2026",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-30T13:48:24.833696-07:00",
+ "salesGeneratedAt": "2026-12-30T14:07:28.365427-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 192137,
-   "arrivedToDate": 192024,
+   "sold": 192146,
+   "arrivedToDate": 192033,
    "futureArrivals": 113,
-   "checkedIn": 161347,
-   "checkedInToDate": 161347
+   "checkedIn": 161364,
+   "checkedInToDate": 161364
   },
   "today": {
-   "sold": 378,
-   "checkedIn": 330
+   "sold": 387,
+   "checkedIn": 347
   },
   "byEventName": {
    "General Admission": {
-    "sold": 184692,
-    "arrivedToDate": 184584,
+    "sold": 184701,
+    "arrivedToDate": 184593,
     "futureArrivals": 108,
-    "checkedIn": 157362,
-    "checkedInToDate": 157362
+    "checkedIn": 157379,
+    "checkedInToDate": 157379
    },
    "Walk-Up": {
     "sold": 4315,
@@ -682,8 +682,8 @@
     "checkedIn": 416
    },
    "2026-12-30": {
-    "sold": 378,
-    "checkedIn": 330
+    "sold": 387,
+    "checkedIn": 347
    },
    "2026-12-31": {
     "sold": 113,
@@ -692,16 +692,16 @@
   }
  },
  "inventory": {
-  "ytdSoldCompletedDays": 170341,
-  "todaySold": 363,
-  "ytdSoldIncludingToday": 170704,
-  "outstandingFutureSold": 5952,
-  "todayFutureSlotsSold": 112,
+  "ytdSoldCompletedDays": 170337,
+  "todaySold": 369,
+  "ytdSoldIncludingToday": 170706,
+  "outstandingFutureSold": 5884,
+  "todayFutureSlotsSold": 40,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
   "capacity": 261974,
-  "sold": 170341,
+  "sold": 170337,
   "pct": 65,
   "days": 158,
   "firstDay": "2026-07-04",

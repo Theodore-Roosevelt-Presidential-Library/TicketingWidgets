@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generatedAt": "2026-12-29T14:08:48.078301-07:00",
+ "generatedAt": "2026-12-30T14:08:43.713999-07:00",
  "seasonStart": "2026-07-04",
  "regionStates": [
   "MN",
@@ -11,46 +11,40 @@
  ],
  "source": "ACME Transactions \u2014 Quantity by EventStartTime and customer address. Aggregated in ACME; no personal data is requested or stored.",
  "coverage": {
-  "tickets": 184466,
-  "withAddress": 146393,
+  "tickets": 184856,
+  "withAddress": 146636,
   "pct": 79,
   "note": "Share of ticket sales carrying a usable address. Door sales rarely capture one, so percentages below are of tickets we can place, not of all visitors."
  },
  "current": {
-  "from": "2026-12-23",
-  "to": "2026-12-29",
-  "tickets": 2385,
-  "known": 1859,
+  "from": "2026-12-24",
+  "to": "2026-12-30",
+  "tickets": 2384,
+  "known": 1818,
   "intlTickets": 0,
   "topStates": [
    {
     "state": "ND",
     "name": "North Dakota",
-    "tickets": 1270,
-    "pct": 68
+    "tickets": 1254,
+    "pct": 69
    },
    {
     "state": "MT",
     "name": "Montana",
-    "tickets": 220,
-    "pct": 12
+    "tickets": 245,
+    "pct": 13
    },
    {
     "state": "MN",
     "name": "Minnesota",
-    "tickets": 87,
-    "pct": 5
+    "tickets": 73,
+    "pct": 4
    },
    {
     "state": "SD",
     "name": "South Dakota",
-    "tickets": 34,
-    "pct": 2
-   },
-   {
-    "state": "WI",
-    "name": "Wisconsin",
-    "tickets": 30,
+    "tickets": 38,
     "pct": 2
    },
    {
@@ -62,7 +56,7 @@
    {
     "state": "CA",
     "name": "California",
-    "tickets": 22,
+    "tickets": 23,
     "pct": 1
    },
    {
@@ -78,8 +72,14 @@
     "pct": 1
    },
    {
-    "state": "NE",
-    "name": "Nebraska",
+    "state": "WI",
+    "name": "Wisconsin",
+    "tickets": 14,
+    "pct": 1
+   },
+   {
+    "state": "MA",
+    "name": "Massachusetts",
     "tickets": 13,
     "pct": 1
    }
@@ -1898,17 +1898,17 @@
    "week": "2026-12-28",
    "label": "Dec 28",
    "partial": true,
-   "tickets": 771,
-   "known": 609,
-   "unknownPct": 21,
+   "tickets": 1161,
+   "known": 852,
+   "unknownPct": 27,
    "buckets": {
     "nd": {
-     "tickets": 416,
-     "pct": 68
+     "tickets": 601,
+     "pct": 71
     },
     "region": {
-     "tickets": 121,
-     "pct": 20,
+     "tickets": 162,
+     "pct": 19,
      "states": [
       "MT",
       "MN",
@@ -1916,14 +1916,14 @@
      ]
     },
     "us": {
-     "tickets": 72,
-     "pct": 12,
+     "tickets": 89,
+     "pct": 10,
      "states": [
       "MA",
       "NY",
+      "CA",
       "WY",
-      "IN",
-      "AR"
+      "CO"
      ]
     },
     "intl": {
@@ -1935,19 +1935,19 @@
    "topStates": [
     [
      "ND",
-     416
+     601
     ],
     [
      "MT",
-     87
+     118
     ],
     [
      "MN",
-     20
+     26
     ],
     [
      "SD",
-     14
+     18
     ],
     [
      "MA",
@@ -1955,7 +1955,7 @@
     ],
     [
      "NY",
-     9
+     11
     ]
    ]
   }
@@ -2357,16 +2357,16 @@
   {
    "period": "2026-12",
    "label": "Dec 2026",
-   "tickets": 5206,
-   "known": 3558,
+   "tickets": 5596,
+   "known": 3801,
    "unknownPct": 32,
    "buckets": {
     "nd": {
-     "tickets": 2351,
-     "pct": 66
+     "tickets": 2536,
+     "pct": 67
     },
     "region": {
-     "tickets": 817,
+     "tickets": 858,
      "pct": 23,
      "states": [
       "MT",
@@ -2377,13 +2377,13 @@
      ]
     },
     "us": {
-     "tickets": 387,
+     "tickets": 404,
      "pct": 11,
      "states": [
       "CO",
       "TX",
-      "FL",
       "CA",
+      "FL",
       "AZ"
      ]
     },
@@ -2398,19 +2398,19 @@
    "topStates": [
     [
      "ND",
-     2351
+     2536
     ],
     [
      "MT",
-     365
+     396
     ],
     [
      "MN",
-     283
+     289
     ],
     [
      "SD",
-     105
+     109
     ],
     [
      "WI",
@@ -2418,15 +2418,15 @@
     ],
     [
      "CO",
-     43
+     45
     ],
     [
      "TX",
-     37
+     39
     ],
     [
-     "FL",
-     36
+     "CA",
+     37
     ]
    ],
    "partial": true
@@ -2436,16 +2436,16 @@
   {
    "period": "2026",
    "label": "2026",
-   "tickets": 184466,
-   "known": 146393,
+   "tickets": 184856,
+   "known": 146636,
    "unknownPct": 21,
    "buckets": {
     "nd": {
-     "tickets": 51287,
+     "tickets": 51472,
      "pct": 35
     },
     "region": {
-     "tickets": 39480,
+     "tickets": 39521,
      "pct": 27,
      "states": [
       "MN",
@@ -2456,7 +2456,7 @@
      ]
     },
     "us": {
-     "tickets": 55036,
+     "tickets": 55053,
      "pct": 38,
      "states": [
       "TX",
@@ -2479,19 +2479,19 @@
    "topStates": [
     [
      "ND",
-     51287
+     51472
     ],
     [
      "MN",
-     19404
+     19410
     ],
     [
      "MT",
-     7095
+     7126
     ],
     [
      "SD",
-     5986
+     5990
     ],
     [
      "WI",
@@ -2499,15 +2499,15 @@
     ],
     [
      "TX",
-     4343
+     4345
     ],
     [
      "CO",
-     3938
+     3940
     ],
     [
      "CA",
-     3661
+     3667
     ]
    ],
    "partial": true
@@ -2553,7 +2553,7 @@
      },
      {
       "month": "2026-12",
-      "tickets": 3247,
+      "tickets": 3479,
       "pct": 100
      }
     ]
@@ -2588,7 +2588,7 @@
      },
      {
       "month": "2026-12",
-      "tickets": 1526,
+      "tickets": 1649,
       "pct": 89
      }
     ]
@@ -2623,7 +2623,7 @@
      },
      {
       "month": "2026-12",
-      "tickets": 494,
+      "tickets": 529,
       "pct": 0
      }
     ]
