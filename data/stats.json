@@ -1,711 +1,781 @@
 {
- "generatedAt": "2026-12-31T23:50:57.004783-07:00",
- "year": "2026",
+ "generatedAt": "2027-01-01T00:09:11.087954-07:00",
+ "year": "2027",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
   "General Admission",
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2026-12-31T23:50:57.004783-07:00",
+ "salesGeneratedAt": "2027-01-01T00:09:11.087954-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 192322,
-   "arrivedToDate": 192322,
-   "futureArrivals": 0,
-   "checkedIn": 161646,
-   "checkedInToDate": 161646
+   "sold": 6891,
+   "arrivedToDate": 132,
+   "futureArrivals": 6759,
+   "checkedIn": 7,
+   "checkedInToDate": 3
   },
   "today": {
-   "sold": 287,
-   "checkedIn": 266
+   "sold": 132,
+   "checkedIn": 3
   },
   "byEventName": {
    "General Admission": {
-    "sold": 184875,
-    "arrivedToDate": 184875,
-    "futureArrivals": 0,
-    "checkedIn": 157659,
-    "checkedInToDate": 157659
-   },
-   "Walk-Up": {
-    "sold": 4317,
-    "arrivedToDate": 4317,
-    "futureArrivals": 0,
-    "checkedIn": 2790,
-    "checkedInToDate": 2790
-   },
-   "Flex Tickets": {
-    "sold": 3130,
-    "arrivedToDate": 3130,
-    "futureArrivals": 0,
-    "checkedIn": 1197,
-    "checkedInToDate": 1197
+    "sold": 6891,
+    "arrivedToDate": 132,
+    "futureArrivals": 6759,
+    "checkedIn": 7,
+    "checkedInToDate": 3
    }
   },
   "byDate": {
-   "2026-07-04": {
-    "sold": 2180,
-    "checkedIn": 1488
-   },
-   "2026-07-05": {
-    "sold": 2153,
-    "checkedIn": 1697
-   },
-   "2026-07-06": {
-    "sold": 1666,
-    "checkedIn": 1171
-   },
-   "2026-07-07": {
-    "sold": 1452,
-    "checkedIn": 1285
-   },
-   "2026-07-08": {
-    "sold": 1982,
-    "checkedIn": 1542
-   },
-   "2026-07-09": {
-    "sold": 1514,
-    "checkedIn": 1389
-   },
-   "2026-07-10": {
-    "sold": 1861,
-    "checkedIn": 1524
-   },
-   "2026-07-11": {
-    "sold": 1832,
-    "checkedIn": 1757
-   },
-   "2026-07-12": {
-    "sold": 1856,
-    "checkedIn": 1673
-   },
-   "2026-07-13": {
-    "sold": 1375,
-    "checkedIn": 1222
-   },
-   "2026-07-14": {
-    "sold": 1645,
-    "checkedIn": 1178
-   },
-   "2026-07-15": {
-    "sold": 1514,
-    "checkedIn": 1395
-   },
-   "2026-07-16": {
-    "sold": 1818,
-    "checkedIn": 1516
-   },
-   "2026-07-17": {
-    "sold": 2194,
-    "checkedIn": 1710
-   },
-   "2026-07-18": {
-    "sold": 2547,
-    "checkedIn": 1737
-   },
-   "2026-07-19": {
-    "sold": 1857,
-    "checkedIn": 1718
-   },
-   "2026-07-20": {
-    "sold": 1683,
-    "checkedIn": 1601
-   },
-   "2026-07-21": {
-    "sold": 1656,
-    "checkedIn": 1561
-   },
-   "2026-07-22": {
-    "sold": 1902,
-    "checkedIn": 1657
-   },
-   "2026-07-23": {
-    "sold": 1814,
-    "checkedIn": 1585
-   },
-   "2026-07-24": {
-    "sold": 1540,
-    "checkedIn": 1401
-   },
-   "2026-07-25": {
-    "sold": 1582,
-    "checkedIn": 1324
-   },
-   "2026-07-26": {
-    "sold": 1725,
-    "checkedIn": 1654
-   },
-   "2026-07-27": {
-    "sold": 1512,
-    "checkedIn": 1428
-   },
-   "2026-07-28": {
-    "sold": 2277,
-    "checkedIn": 1421
-   },
-   "2026-07-29": {
-    "sold": 1769,
-    "checkedIn": 1574
-   },
-   "2026-07-30": {
-    "sold": 1791,
-    "checkedIn": 1294
-   },
-   "2026-07-31": {
-    "sold": 1830,
-    "checkedIn": 1736
-   },
-   "2026-08-01": {
-    "sold": 1858,
-    "checkedIn": 1689
-   },
-   "2026-08-02": {
-    "sold": 1843,
-    "checkedIn": 1711
-   },
-   "2026-08-03": {
-    "sold": 1795,
-    "checkedIn": 1581
-   },
-   "2026-08-04": {
-    "sold": 1895,
-    "checkedIn": 1664
-   },
-   "2026-08-05": {
-    "sold": 1977,
-    "checkedIn": 1601
-   },
-   "2026-08-06": {
-    "sold": 1917,
-    "checkedIn": 1615
-   },
-   "2026-08-07": {
-    "sold": 1981,
-    "checkedIn": 1731
-   },
-   "2026-08-08": {
-    "sold": 1875,
-    "checkedIn": 1743
-   },
-   "2026-08-09": {
-    "sold": 1887,
-    "checkedIn": 1751
-   },
-   "2026-08-10": {
-    "sold": 2020,
-    "checkedIn": 1721
-   },
-   "2026-08-11": {
-    "sold": 1937,
-    "checkedIn": 1646
-   },
-   "2026-08-12": {
-    "sold": 1982,
-    "checkedIn": 1625
-   },
-   "2026-08-13": {
-    "sold": 2186,
-    "checkedIn": 1567
-   },
-   "2026-08-14": {
-    "sold": 1936,
-    "checkedIn": 1698
-   },
-   "2026-08-15": {
-    "sold": 1970,
-    "checkedIn": 1678
-   },
-   "2026-08-16": {
-    "sold": 2228,
-    "checkedIn": 1729
-   },
-   "2026-08-17": {
-    "sold": 1744,
-    "checkedIn": 1584
-   },
-   "2026-08-18": {
-    "sold": 1777,
-    "checkedIn": 1536
-   },
-   "2026-08-19": {
-    "sold": 1851,
-    "checkedIn": 1697
-   },
-   "2026-08-20": {
-    "sold": 1810,
-    "checkedIn": 1433
-   },
-   "2026-08-21": {
-    "sold": 1742,
-    "checkedIn": 1643
-   },
-   "2026-08-22": {
-    "sold": 1949,
-    "checkedIn": 1678
-   },
-   "2026-08-23": {
-    "sold": 1932,
-    "checkedIn": 1684
-   },
-   "2026-08-24": {
-    "sold": 1395,
-    "checkedIn": 1304
-   },
-   "2026-08-25": {
-    "sold": 1743,
-    "checkedIn": 1450
-   },
-   "2026-08-26": {
-    "sold": 1789,
-    "checkedIn": 1463
-   },
-   "2026-08-27": {
-    "sold": 1701,
-    "checkedIn": 1411
-   },
-   "2026-08-28": {
-    "sold": 1790,
-    "checkedIn": 1561
-   },
-   "2026-08-29": {
-    "sold": 1928,
-    "checkedIn": 1723
-   },
-   "2026-08-30": {
-    "sold": 2090,
-    "checkedIn": 1687
-   },
-   "2026-08-31": {
-    "sold": 1515,
-    "checkedIn": 1432
-   },
-   "2026-09-01": {
-    "sold": 1723,
-    "checkedIn": 1397
-   },
-   "2026-09-02": {
-    "sold": 1685,
-    "checkedIn": 1442
-   },
-   "2026-09-03": {
-    "sold": 1809,
-    "checkedIn": 1348
-   },
-   "2026-09-04": {
-    "sold": 1787,
-    "checkedIn": 1632
-   },
-   "2026-09-05": {
-    "sold": 2044,
-    "checkedIn": 1761
-   },
-   "2026-09-06": {
-    "sold": 1958,
-    "checkedIn": 1759
-   },
-   "2026-09-07": {
-    "sold": 1995,
-    "checkedIn": 1758
-   },
-   "2026-09-08": {
-    "sold": 1772,
-    "checkedIn": 1682
-   },
-   "2026-09-09": {
-    "sold": 1967,
-    "checkedIn": 1665
-   },
-   "2026-09-10": {
-    "sold": 2012,
-    "checkedIn": 1607
-   },
-   "2026-09-11": {
-    "sold": 2021,
-    "checkedIn": 1588
-   },
-   "2026-09-12": {
-    "sold": 2190,
-    "checkedIn": 1781
-   },
-   "2026-09-13": {
-    "sold": 2018,
-    "checkedIn": 1746
-   },
-   "2026-09-14": {
+   "2027-01-01": {
+    "sold": 132,
+    "checkedIn": 3
+   },
+   "2027-01-02": {
+    "sold": 103,
+    "checkedIn": 4
+   },
+   "2027-01-03": {
+    "sold": 7,
+    "checkedIn": 0
+   },
+   "2027-01-06": {
+    "sold": 20,
+    "checkedIn": 0
+   },
+   "2027-01-07": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-01-08": {
+    "sold": 7,
+    "checkedIn": 0
+   },
+   "2027-01-09": {
+    "sold": 25,
+    "checkedIn": 0
+   },
+   "2027-01-10": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-01-13": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-01-14": {
+    "sold": 3,
+    "checkedIn": 0
+   },
+   "2027-01-15": {
+    "sold": 69,
+    "checkedIn": 0
+   },
+   "2027-01-16": {
+    "sold": 62,
+    "checkedIn": 0
+   },
+   "2027-01-17": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-01-20": {
+    "sold": 1,
+    "checkedIn": 0
+   },
+   "2027-01-23": {
+    "sold": 101,
+    "checkedIn": 0
+   },
+   "2027-01-24": {
+    "sold": 1,
+    "checkedIn": 0
+   },
+   "2027-01-29": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-01-30": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-02-06": {
+    "sold": 8,
+    "checkedIn": 0
+   },
+   "2027-02-10": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-02-13": {
+    "sold": 6,
+    "checkedIn": 0
+   },
+   "2027-02-15": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-02-18": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-02-20": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-02-21": {
+    "sold": 3,
+    "checkedIn": 0
+   },
+   "2027-02-24": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-02-25": {
+    "sold": 7,
+    "checkedIn": 0
+   },
+   "2027-02-26": {
+    "sold": 107,
+    "checkedIn": 0
+   },
+   "2027-02-27": {
+    "sold": 5,
+    "checkedIn": 0
+   },
+   "2027-02-28": {
+    "sold": 8,
+    "checkedIn": 0
+   },
+   "2027-03-02": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-03-16": {
+    "sold": 38,
+    "checkedIn": 0
+   },
+   "2027-03-17": {
+    "sold": 44,
+    "checkedIn": 0
+   },
+   "2027-03-24": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-03-25": {
+    "sold": 424,
+    "checkedIn": 0
+   },
+   "2027-03-26": {
+    "sold": 6,
+    "checkedIn": 0
+   },
+   "2027-03-31": {
+    "sold": 3,
+    "checkedIn": 0
+   },
+   "2027-04-03": {
+    "sold": 5,
+    "checkedIn": 0
+   },
+   "2027-04-06": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-04-07": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-04-08": {
+    "sold": 33,
+    "checkedIn": 0
+   },
+   "2027-04-09": {
+    "sold": 3,
+    "checkedIn": 0
+   },
+   "2027-04-11": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-04-13": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-04-15": {
+    "sold": 6,
+    "checkedIn": 0
+   },
+   "2027-04-18": {
+    "sold": 5,
+    "checkedIn": 0
+   },
+   "2027-04-20": {
+    "sold": 89,
+    "checkedIn": 0
+   },
+   "2027-04-21": {
+    "sold": 10,
+    "checkedIn": 0
+   },
+   "2027-04-22": {
+    "sold": 197,
+    "checkedIn": 0
+   },
+   "2027-04-24": {
+    "sold": 10,
+    "checkedIn": 0
+   },
+   "2027-04-27": {
+    "sold": 8,
+    "checkedIn": 0
+   },
+   "2027-04-28": {
+    "sold": 128,
+    "checkedIn": 0
+   },
+   "2027-04-29": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-04-30": {
+    "sold": 55,
+    "checkedIn": 0
+   },
+   "2027-05-02": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-05-04": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-05-05": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-05-07": {
+    "sold": 237,
+    "checkedIn": 0
+   },
+   "2027-05-09": {
+    "sold": 6,
+    "checkedIn": 0
+   },
+   "2027-05-11": {
+    "sold": 28,
+    "checkedIn": 0
+   },
+   "2027-05-12": {
+    "sold": 5,
+    "checkedIn": 0
+   },
+   "2027-05-13": {
+    "sold": 69,
+    "checkedIn": 0
+   },
+   "2027-05-14": {
+    "sold": 135,
+    "checkedIn": 0
+   },
+   "2027-05-15": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-05-16": {
+    "sold": 14,
+    "checkedIn": 0
+   },
+   "2027-05-18": {
+    "sold": 150,
+    "checkedIn": 0
+   },
+   "2027-05-19": {
+    "sold": 105,
+    "checkedIn": 0
+   },
+   "2027-05-20": {
+    "sold": 7,
+    "checkedIn": 0
+   },
+   "2027-05-21": {
+    "sold": 44,
+    "checkedIn": 0
+   },
+   "2027-05-22": {
+    "sold": 11,
+    "checkedIn": 0
+   },
+   "2027-05-23": {
+    "sold": 12,
+    "checkedIn": 0
+   },
+   "2027-05-24": {
+    "sold": 5,
+    "checkedIn": 0
+   },
+   "2027-05-25": {
+    "sold": 18,
+    "checkedIn": 0
+   },
+   "2027-05-26": {
+    "sold": 5,
+    "checkedIn": 0
+   },
+   "2027-05-27": {
+    "sold": 13,
+    "checkedIn": 0
+   },
+   "2027-05-29": {
+    "sold": 6,
+    "checkedIn": 0
+   },
+   "2027-05-30": {
+    "sold": 14,
+    "checkedIn": 0
+   },
+   "2027-05-31": {
+    "sold": 6,
+    "checkedIn": 0
+   },
+   "2027-06-01": {
+    "sold": 3,
+    "checkedIn": 0
+   },
+   "2027-06-02": {
+    "sold": 59,
+    "checkedIn": 0
+   },
+   "2027-06-03": {
+    "sold": 189,
+    "checkedIn": 0
+   },
+   "2027-06-04": {
+    "sold": 9,
+    "checkedIn": 0
+   },
+   "2027-06-05": {
+    "sold": 10,
+    "checkedIn": 0
+   },
+   "2027-06-06": {
+    "sold": 9,
+    "checkedIn": 0
+   },
+   "2027-06-07": {
+    "sold": 10,
+    "checkedIn": 0
+   },
+   "2027-06-08": {
     "sold": 66,
     "checkedIn": 0
    },
-   "2026-09-15": {
-    "sold": 1429,
-    "checkedIn": 1039
-   },
-   "2026-09-16": {
-    "sold": 1405,
-    "checkedIn": 1154
-   },
-   "2026-09-17": {
-    "sold": 1696,
-    "checkedIn": 1168
-   },
-   "2026-09-18": {
-    "sold": 1344,
-    "checkedIn": 1180
-   },
-   "2026-09-19": {
-    "sold": 1832,
-    "checkedIn": 1689
-   },
-   "2026-09-20": {
-    "sold": 1562,
-    "checkedIn": 1417
-   },
-   "2026-09-22": {
-    "sold": 2001,
-    "checkedIn": 1147
-   },
-   "2026-09-23": {
-    "sold": 1356,
-    "checkedIn": 1237
-   },
-   "2026-09-24": {
-    "sold": 1323,
-    "checkedIn": 1118
-   },
-   "2026-09-25": {
-    "sold": 1331,
-    "checkedIn": 1138
-   },
-   "2026-09-26": {
-    "sold": 1524,
-    "checkedIn": 1299
-   },
-   "2026-09-27": {
-    "sold": 1496,
-    "checkedIn": 1225
-   },
-   "2026-09-29": {
-    "sold": 1412,
-    "checkedIn": 1191
-   },
-   "2026-09-30": {
-    "sold": 1110,
-    "checkedIn": 965
-   },
-   "2026-10-01": {
-    "sold": 906,
-    "checkedIn": 825
-   },
-   "2026-10-02": {
-    "sold": 1047,
-    "checkedIn": 824
-   },
-   "2026-10-03": {
-    "sold": 1155,
-    "checkedIn": 1043
-   },
-   "2026-10-04": {
-    "sold": 1120,
-    "checkedIn": 1012
-   },
-   "2026-10-06": {
-    "sold": 1109,
-    "checkedIn": 984
-   },
-   "2026-10-07": {
-    "sold": 959,
-    "checkedIn": 750
-   },
-   "2026-10-08": {
-    "sold": 1443,
-    "checkedIn": 750
-   },
-   "2026-10-09": {
-    "sold": 1211,
-    "checkedIn": 736
-   },
-   "2026-10-10": {
-    "sold": 1426,
-    "checkedIn": 1002
-   },
-   "2026-10-11": {
-    "sold": 1040,
-    "checkedIn": 936
-   },
-   "2026-10-13": {
-    "sold": 975,
-    "checkedIn": 900
-   },
-   "2026-10-14": {
-    "sold": 909,
-    "checkedIn": 714
-   },
-   "2026-10-15": {
-    "sold": 970,
-    "checkedIn": 804
-   },
-   "2026-10-16": {
-    "sold": 986,
-    "checkedIn": 763
-   },
-   "2026-10-17": {
-    "sold": 1154,
-    "checkedIn": 1024
-   },
-   "2026-10-18": {
-    "sold": 729,
-    "checkedIn": 674
-   },
-   "2026-10-20": {
-    "sold": 811,
-    "checkedIn": 606
-   },
-   "2026-10-21": {
-    "sold": 674,
-    "checkedIn": 542
-   },
-   "2026-10-22": {
-    "sold": 706,
-    "checkedIn": 671
-   },
-   "2026-10-23": {
-    "sold": 995,
-    "checkedIn": 702
-   },
-   "2026-10-24": {
-    "sold": 945,
-    "checkedIn": 840
-   },
-   "2026-10-25": {
-    "sold": 498,
-    "checkedIn": 422
-   },
-   "2026-10-27": {
-    "sold": 823,
-    "checkedIn": 722
-   },
-   "2026-10-28": {
-    "sold": 438,
-    "checkedIn": 352
-   },
-   "2026-10-29": {
-    "sold": 467,
-    "checkedIn": 259
-   },
-   "2026-10-30": {
-    "sold": 303,
-    "checkedIn": 285
-   },
-   "2026-10-31": {
-    "sold": 323,
-    "checkedIn": 303
-   },
-   "2026-11-01": {
-    "sold": 263,
-    "checkedIn": 233
-   },
-   "2026-11-03": {
-    "sold": 417,
-    "checkedIn": 316
-   },
-   "2026-11-04": {
-    "sold": 230,
-    "checkedIn": 166
-   },
-   "2026-11-05": {
-    "sold": 272,
-    "checkedIn": 250
-   },
-   "2026-11-06": {
-    "sold": 258,
-    "checkedIn": 238
-   },
-   "2026-11-07": {
-    "sold": 420,
-    "checkedIn": 403
-   },
-   "2026-11-08": {
-    "sold": 277,
-    "checkedIn": 270
-   },
-   "2026-11-10": {
-    "sold": 388,
-    "checkedIn": 290
-   },
-   "2026-11-11": {
-    "sold": 288,
-    "checkedIn": 277
-   },
-   "2026-11-12": {
-    "sold": 177,
-    "checkedIn": 159
-   },
-   "2026-11-13": {
-    "sold": 200,
-    "checkedIn": 186
-   },
-   "2026-11-14": {
-    "sold": 399,
-    "checkedIn": 350
-   },
-   "2026-11-15": {
-    "sold": 180,
-    "checkedIn": 145
-   },
-   "2026-11-17": {
-    "sold": 311,
-    "checkedIn": 243
-   },
-   "2026-11-18": {
-    "sold": 198,
-    "checkedIn": 164
-   },
-   "2026-11-19": {
-    "sold": 259,
-    "checkedIn": 198
-   },
-   "2026-11-20": {
-    "sold": 318,
-    "checkedIn": 193
-   },
-   "2026-11-21": {
-    "sold": 251,
-    "checkedIn": 230
-   },
-   "2026-11-22": {
-    "sold": 251,
-    "checkedIn": 222
-   },
-   "2026-11-24": {
-    "sold": 404,
-    "checkedIn": 288
-   },
-   "2026-11-25": {
-    "sold": 403,
-    "checkedIn": 355
-   },
-   "2026-11-27": {
-    "sold": 844,
-    "checkedIn": 807
-   },
-   "2026-11-28": {
-    "sold": 601,
-    "checkedIn": 520
-   },
-   "2026-11-29": {
-    "sold": 177,
-    "checkedIn": 175
-   },
-   "2026-12-02": {
-    "sold": 120,
-    "checkedIn": 105
-   },
-   "2026-12-03": {
-    "sold": 112,
-    "checkedIn": 108
-   },
-   "2026-12-04": {
-    "sold": 259,
-    "checkedIn": 138
-   },
-   "2026-12-05": {
-    "sold": 313,
-    "checkedIn": 295
-   },
-   "2026-12-06": {
-    "sold": 196,
-    "checkedIn": 184
-   },
-   "2026-12-09": {
-    "sold": 230,
-    "checkedIn": 88
-   },
-   "2026-12-10": {
-    "sold": 152,
-    "checkedIn": 132
-   },
-   "2026-12-11": {
-    "sold": 157,
-    "checkedIn": 135
-   },
-   "2026-12-12": {
-    "sold": 314,
-    "checkedIn": 222
-   },
-   "2026-12-13": {
-    "sold": 117,
-    "checkedIn": 101
-   },
-   "2026-12-16": {
-    "sold": 207,
-    "checkedIn": 83
-   },
-   "2026-12-17": {
-    "sold": 166,
-    "checkedIn": 118
-   },
-   "2026-12-18": {
+   "2027-06-09": {
+    "sold": 244,
+    "checkedIn": 0
+   },
+   "2027-06-10": {
+    "sold": 156,
+    "checkedIn": 0
+   },
+   "2027-06-11": {
+    "sold": 72,
+    "checkedIn": 0
+   },
+   "2027-06-12": {
+    "sold": 13,
+    "checkedIn": 0
+   },
+   "2027-06-13": {
+    "sold": 8,
+    "checkedIn": 0
+   },
+   "2027-06-14": {
+    "sold": 6,
+    "checkedIn": 0
+   },
+   "2027-06-15": {
+    "sold": 11,
+    "checkedIn": 0
+   },
+   "2027-06-16": {
+    "sold": 67,
+    "checkedIn": 0
+   },
+   "2027-06-17": {
+    "sold": 42,
+    "checkedIn": 0
+   },
+   "2027-06-18": {
+    "sold": 11,
+    "checkedIn": 0
+   },
+   "2027-06-19": {
+    "sold": 12,
+    "checkedIn": 0
+   },
+   "2027-06-20": {
+    "sold": 5,
+    "checkedIn": 0
+   },
+   "2027-06-21": {
+    "sold": 11,
+    "checkedIn": 0
+   },
+   "2027-06-22": {
+    "sold": 145,
+    "checkedIn": 0
+   },
+   "2027-06-23": {
+    "sold": 43,
+    "checkedIn": 0
+   },
+   "2027-06-24": {
+    "sold": 92,
+    "checkedIn": 0
+   },
+   "2027-06-25": {
+    "sold": 153,
+    "checkedIn": 0
+   },
+   "2027-06-26": {
+    "sold": 15,
+    "checkedIn": 0
+   },
+   "2027-06-27": {
+    "sold": 100,
+    "checkedIn": 0
+   },
+   "2027-06-28": {
+    "sold": 12,
+    "checkedIn": 0
+   },
+   "2027-06-29": {
+    "sold": 13,
+    "checkedIn": 0
+   },
+   "2027-06-30": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-07-03": {
+    "sold": 8,
+    "checkedIn": 0
+   },
+   "2027-07-04": {
+    "sold": 9,
+    "checkedIn": 0
+   },
+   "2027-07-05": {
+    "sold": 8,
+    "checkedIn": 0
+   },
+   "2027-07-06": {
+    "sold": 148,
+    "checkedIn": 0
+   },
+   "2027-07-07": {
+    "sold": 6,
+    "checkedIn": 0
+   },
+   "2027-07-08": {
+    "sold": 51,
+    "checkedIn": 0
+   },
+   "2027-07-09": {
+    "sold": 51,
+    "checkedIn": 0
+   },
+   "2027-07-10": {
+    "sold": 32,
+    "checkedIn": 0
+   },
+   "2027-07-12": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-07-13": {
+    "sold": 18,
+    "checkedIn": 0
+   },
+   "2027-07-14": {
+    "sold": 54,
+    "checkedIn": 0
+   },
+   "2027-07-16": {
+    "sold": 135,
+    "checkedIn": 0
+   },
+   "2027-07-17": {
+    "sold": 12,
+    "checkedIn": 0
+   },
+   "2027-07-18": {
+    "sold": 98,
+    "checkedIn": 0
+   },
+   "2027-07-19": {
+    "sold": 36,
+    "checkedIn": 0
+   },
+   "2027-07-20": {
+    "sold": 9,
+    "checkedIn": 0
+   },
+   "2027-07-21": {
+    "sold": 9,
+    "checkedIn": 0
+   },
+   "2027-07-22": {
+    "sold": 97,
+    "checkedIn": 0
+   },
+   "2027-07-23": {
+    "sold": 7,
+    "checkedIn": 0
+   },
+   "2027-07-26": {
+    "sold": 102,
+    "checkedIn": 0
+   },
+   "2027-07-27": {
+    "sold": 35,
+    "checkedIn": 0
+   },
+   "2027-07-28": {
+    "sold": 40,
+    "checkedIn": 0
+   },
+   "2027-07-29": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-07-30": {
+    "sold": 8,
+    "checkedIn": 0
+   },
+   "2027-07-31": {
+    "sold": 12,
+    "checkedIn": 0
+   },
+   "2027-08-01": {
+    "sold": 52,
+    "checkedIn": 0
+   },
+   "2027-08-02": {
+    "sold": 58,
+    "checkedIn": 0
+   },
+   "2027-08-03": {
+    "sold": 44,
+    "checkedIn": 0
+   },
+   "2027-08-04": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-08-05": {
+    "sold": 111,
+    "checkedIn": 0
+   },
+   "2027-08-06": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-08-07": {
+    "sold": 50,
+    "checkedIn": 0
+   },
+   "2027-08-08": {
+    "sold": 84,
+    "checkedIn": 0
+   },
+   "2027-08-10": {
+    "sold": 52,
+    "checkedIn": 0
+   },
+   "2027-08-11": {
+    "sold": 47,
+    "checkedIn": 0
+   },
+   "2027-08-12": {
+    "sold": 29,
+    "checkedIn": 0
+   },
+   "2027-08-13": {
+    "sold": 36,
+    "checkedIn": 0
+   },
+   "2027-08-14": {
+    "sold": 50,
+    "checkedIn": 0
+   },
+   "2027-08-15": {
+    "sold": 51,
+    "checkedIn": 0
+   },
+   "2027-08-16": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-08-17": {
+    "sold": 55,
+    "checkedIn": 0
+   },
+   "2027-08-18": {
+    "sold": 45,
+    "checkedIn": 0
+   },
+   "2027-08-19": {
+    "sold": 48,
+    "checkedIn": 0
+   },
+   "2027-08-20": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-08-21": {
+    "sold": 38,
+    "checkedIn": 0
+   },
+   "2027-08-23": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-08-24": {
     "sold": 105,
-    "checkedIn": 92
+    "checkedIn": 0
    },
-   "2026-12-19": {
-    "sold": 259,
-    "checkedIn": 236
+   "2027-08-25": {
+    "sold": 45,
+    "checkedIn": 0
    },
-   "2026-12-20": {
-    "sold": 204,
-    "checkedIn": 199
+   "2027-08-27": {
+    "sold": 2,
+    "checkedIn": 0
    },
-   "2026-12-23": {
-    "sold": 391,
-    "checkedIn": 372
+   "2027-08-29": {
+    "sold": 2,
+    "checkedIn": 0
    },
-   "2026-12-24": {
-    "sold": 117,
-    "checkedIn": 108
+   "2027-08-30": {
+    "sold": 2,
+    "checkedIn": 0
    },
-   "2026-12-26": {
-    "sold": 663,
-    "checkedIn": 638
+   "2027-08-31": {
+    "sold": 6,
+    "checkedIn": 0
    },
-   "2026-12-27": {
-    "sold": 446,
-    "checkedIn": 407
+   "2027-09-03": {
+    "sold": 98,
+    "checkedIn": 0
    },
-   "2026-12-28": {
-    "sold": 329,
-    "checkedIn": 310
+   "2027-09-05": {
+    "sold": 4,
+    "checkedIn": 0
    },
-   "2026-12-29": {
-    "sold": 443,
-    "checkedIn": 416
+   "2027-09-06": {
+    "sold": 10,
+    "checkedIn": 0
    },
-   "2026-12-30": {
-    "sold": 389,
-    "checkedIn": 363
+   "2027-09-07": {
+    "sold": 5,
+    "checkedIn": 0
    },
-   "2026-12-31": {
-    "sold": 287,
-    "checkedIn": 266
+   "2027-09-08": {
+    "sold": 12,
+    "checkedIn": 0
+   },
+   "2027-09-09": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-09-10": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-09-11": {
+    "sold": 8,
+    "checkedIn": 0
+   },
+   "2027-09-12": {
+    "sold": 98,
+    "checkedIn": 0
+   },
+   "2027-09-13": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-09-16": {
+    "sold": 47,
+    "checkedIn": 0
+   },
+   "2027-09-17": {
+    "sold": 1,
+    "checkedIn": 0
+   },
+   "2027-09-19": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-09-21": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-09-22": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-09-29": {
+    "sold": 4,
+    "checkedIn": 0
+   },
+   "2027-09-30": {
+    "sold": 150,
+    "checkedIn": 0
+   },
+   "2027-10-05": {
+    "sold": 1,
+    "checkedIn": 0
+   },
+   "2027-10-06": {
+    "sold": 2,
+    "checkedIn": 0
+   },
+   "2027-10-10": {
+    "sold": 83,
+    "checkedIn": 0
+   },
+   "2027-10-13": {
+    "sold": 50,
+    "checkedIn": 0
+   },
+   "2027-10-19": {
+    "sold": 4,
+    "checkedIn": 0
    }
   }
  },
  "inventory": {
-  "ytdSoldCompletedDays": 170706,
-  "todaySold": 282,
-  "ytdSoldIncludingToday": 170988,
+  "ytdSoldCompletedDays": 0,
+  "todaySold": 128,
+  "ytdSoldIncludingToday": 128,
   "outstandingFutureSold": 5858,
-  "todayFutureSlotsSold": 0,
+  "todayFutureSlotsSold": 128,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
-  "capacity": 263349,
-  "sold": 170706,
-  "pct": 65,
-  "days": 159,
-  "firstDay": "2026-07-04",
-  "lastDay": "2026-12-30",
+  "capacity": 0,
+  "sold": 0,
+  "pct": 0,
+  "days": 0,
+  "firstDay": null,
+  "lastDay": null,
   "note": "Admissions sold / admissions offered, completed days only, from the Events report. Capacity utilisation, not a ticket count."
  }
 }
