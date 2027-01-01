@@ -179,6 +179,7 @@
         "2027-09-13",
         "2027-09-16",
         "2027-09-17",
+        "2027-09-18",
         "2027-09-19",
         "2027-09-21",
         "2027-09-22",
@@ -376,6 +377,7 @@
         "General Admission",
         "General Admission",
         "General Admission",
+        "General Admission",
         "General Admission"
       ]
     },
@@ -383,7 +385,7 @@
       "fieldName": "TicketQuantity",
       "analyticsDataType": "INTEGER",
       "values": [
-        186,
+        193,
         110,
         14,
         20,
@@ -558,6 +560,7 @@
         2,
         2,
         2,
+        2,
         4,
         150,
         1,
@@ -571,8 +574,9 @@
       "fieldName": "CheckedInCount",
       "analyticsDataType": "INTEGER",
       "values": [
-        90,
+        92,
         4,
+        0,
         0,
         0,
         0,
@@ -774,11 +778,11 @@
         "subtotalFields": [
           {
             "name": "TicketQuantity",
-            "value": "186"
+            "value": "193"
           },
           {
             "name": "CheckedInCount",
-            "value": "90"
+            "value": "92"
           }
         ]
       },
@@ -4891,6 +4895,30 @@
         "endIndex": 172,
         "primaryGroupField": {
           "name": "EventStartTime",
+          "value": "2027-09-18"
+        },
+        "groupFields": [
+          {
+            "name": "EventStartTime",
+            "value": "2027-09-18"
+          }
+        ],
+        "subtotalFields": [
+          {
+            "name": "TicketQuantity",
+            "value": "2"
+          },
+          {
+            "name": "CheckedInCount",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "startIndex": 173,
+        "endIndex": 173,
+        "primaryGroupField": {
+          "name": "EventStartTime",
           "value": "2027-09-19"
         },
         "groupFields": [
@@ -4911,8 +4939,8 @@
         ]
       },
       {
-        "startIndex": 173,
-        "endIndex": 173,
+        "startIndex": 174,
+        "endIndex": 174,
         "primaryGroupField": {
           "name": "EventStartTime",
           "value": "2027-09-21"
@@ -4935,8 +4963,8 @@
         ]
       },
       {
-        "startIndex": 174,
-        "endIndex": 174,
+        "startIndex": 175,
+        "endIndex": 175,
         "primaryGroupField": {
           "name": "EventStartTime",
           "value": "2027-09-22"
@@ -4959,8 +4987,8 @@
         ]
       },
       {
-        "startIndex": 175,
-        "endIndex": 175,
+        "startIndex": 176,
+        "endIndex": 176,
         "primaryGroupField": {
           "name": "EventStartTime",
           "value": "2027-09-29"
@@ -4983,8 +5011,8 @@
         ]
       },
       {
-        "startIndex": 176,
-        "endIndex": 176,
+        "startIndex": 177,
+        "endIndex": 177,
         "primaryGroupField": {
           "name": "EventStartTime",
           "value": "2027-09-30"
@@ -5007,8 +5035,8 @@
         ]
       },
       {
-        "startIndex": 177,
-        "endIndex": 177,
+        "startIndex": 178,
+        "endIndex": 178,
         "primaryGroupField": {
           "name": "EventStartTime",
           "value": "2027-10-05"
@@ -5031,8 +5059,8 @@
         ]
       },
       {
-        "startIndex": 178,
-        "endIndex": 178,
+        "startIndex": 179,
+        "endIndex": 179,
         "primaryGroupField": {
           "name": "EventStartTime",
           "value": "2027-10-06"
@@ -5055,8 +5083,8 @@
         ]
       },
       {
-        "startIndex": 179,
-        "endIndex": 179,
+        "startIndex": 180,
+        "endIndex": 180,
         "primaryGroupField": {
           "name": "EventStartTime",
           "value": "2027-10-10"
@@ -5079,8 +5107,8 @@
         ]
       },
       {
-        "startIndex": 180,
-        "endIndex": 180,
+        "startIndex": 181,
+        "endIndex": 181,
         "primaryGroupField": {
           "name": "EventStartTime",
           "value": "2027-10-13"
@@ -5103,8 +5131,8 @@
         ]
       },
       {
-        "startIndex": 181,
-        "endIndex": 181,
+        "startIndex": 182,
+        "endIndex": 182,
         "primaryGroupField": {
           "name": "EventStartTime",
           "value": "2027-10-19"
@@ -5130,11 +5158,11 @@
     "grandTotals": [
       {
         "name": "TicketQuantity",
-        "value": "6982"
+        "value": "6991"
       },
       {
         "name": "CheckedInCount",
-        "value": "94"
+        "value": "96"
       }
     ]
   }
