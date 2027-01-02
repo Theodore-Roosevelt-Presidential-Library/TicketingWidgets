@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T08:48:27.077155-07:00",
+ "generatedAt": "2027-01-02T09:07:39.715710-07:00",
  "year": "2027",
  "salesSource": "ACME TicketAnalytics \u2014 TicketQuantity (tickets on orders) and CheckedInCount (scans), by EventStartTime.",
  "salesEventNames": [
@@ -7,27 +7,27 @@
   "Flex Tickets",
   "Walk-Up"
  ],
- "salesGeneratedAt": "2027-01-02T08:48:27.077155-07:00",
+ "salesGeneratedAt": "2027-01-02T09:07:39.715710-07:00",
  "salesStale": false,
  "sales": {
   "total": {
-   "sold": 7256,
-   "arrivedToDate": 476,
-   "futureArrivals": 6780,
-   "checkedIn": 259,
-   "checkedInToDate": 259
+   "sold": 7261,
+   "arrivedToDate": 480,
+   "futureArrivals": 6781,
+   "checkedIn": 280,
+   "checkedInToDate": 280
   },
   "today": {
-   "sold": 202,
-   "checkedIn": 4
+   "sold": 206,
+   "checkedIn": 25
   },
   "byEventName": {
    "General Admission": {
-    "sold": 7256,
-    "arrivedToDate": 476,
-    "futureArrivals": 6780,
-    "checkedIn": 259,
-    "checkedInToDate": 259
+    "sold": 7261,
+    "arrivedToDate": 480,
+    "futureArrivals": 6781,
+    "checkedIn": 280,
+    "checkedInToDate": 280
    }
   },
   "byDate": {
@@ -36,8 +36,8 @@
     "checkedIn": 255
    },
    "2027-01-02": {
-    "sold": 202,
-    "checkedIn": 4
+    "sold": 206,
+    "checkedIn": 25
    },
    "2027-01-03": {
     "sold": 27,
@@ -100,7 +100,7 @@
     "checkedIn": 0
    },
    "2027-01-29": {
-    "sold": 2,
+    "sold": 3,
     "checkedIn": 0
    },
    "2027-01-30": {
@@ -779,10 +779,10 @@
  },
  "inventory": {
   "ytdSoldCompletedDays": 264,
-  "todaySold": 202,
-  "ytdSoldIncludingToday": 466,
-  "outstandingFutureSold": 5953,
-  "todayFutureSlotsSold": 202,
+  "todaySold": 204,
+  "ytdSoldIncludingToday": 468,
+  "outstandingFutureSold": 5956,
+  "todayFutureSlotsSold": 204,
   "note": "Derived from Capacity - AvailableQuantity. Undercounts real sales: General Admission only, and floors at capacity on days that sell past it. Use the 'sales' block for any reported ticket number."
  },
  "sellThrough": {
